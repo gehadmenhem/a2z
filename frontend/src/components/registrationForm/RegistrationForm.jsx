@@ -7,22 +7,69 @@ import "primeicons/primeicons.css";
 // const { MinusCircleOutlined, PlusOutlined } = icons;
 import { Input, Form, Button, DatePicker, Select, Space } from "antd";
 import "./newform.css";
+import dayjs from "dayjs";
 function RegistrationForm() {
   const [currentStep, setCurrentStep] = useState(0);
-  const [disableAllergy, setDisableAllergy] = useState(false);
 
-  function handleDisabbleAllergy() {
-    setDisableAllergy((prevDisableAllergy) => {
-      const newState = !prevDisableAllergy;
-      return newState;
-    });
-    console.log(disableAllergy);
-  }
+  const [caroverview] = Form.useForm();
+  const [carperformance] = Form.useForm();
+  const [carinfo] = Form.useForm();
+  const [carimagesadditionalinfo] = Form.useForm();
+  const [formData, setformData] = useState({});
+
   const handleNext = () => {
     if (currentStep < 3) {
-      setCurrentStep(currentStep + 1); // Move to the next step
+      if (currentStep === 0) {
+        caroverview
+          .validateFields()
+          .then((values) => {
+            console.log(values);
+            setformData((prev) => ({
+              ...prev,
+              ...values,
+            }));
+            setCurrentStep(currentStep + 1); // ✅ Only advance if valid
+          })
+          .catch((errorInfo) => {
+            console.log("Validation failed:", errorInfo);
+          });
+      } else if (currentStep === 1) {
+        carperformance
+          .validateFields()
+          .then((values) => {
+            console.log(values);
+            setformData((prev) => ({
+              ...prev,
+              ...values,
+            }));
+            setCurrentStep(currentStep + 1); // ✅ Only advance if valid
+          })
+          .catch((errorInfo) => {
+            console.log("Validation failed:", errorInfo);
+          });
+      } else if (currentStep === 2) {
+        carinfo
+          .validateFields()
+          .then((values) => {
+            console.log(values);
+            setformData((prev) => ({
+              ...prev,
+              ...values,
+            }));
+            setCurrentStep(currentStep + 1); // ✅ Only advance if valid
+          })
+          .catch((errorInfo) => {
+            console.log("Validation failed:", errorInfo);
+          });
+      } else {
+        setCurrentStep(currentStep + 1); // No validation for other steps
+      }
     }
   };
+
+  const handleSubmit=()=>{
+    console.log(formData)
+  }
 
   const handlePrevious = () => {
     if (currentStep > 0) {
@@ -43,54 +90,62 @@ function RegistrationForm() {
         <fieldset>
           <h2 className="fs-title">Car Overview</h2>
           <h3 className="fs-subtitle">Car Information</h3>
-          <Form layout="vertical">
-              <Form.Item name="vin_number"  rules={[
+          <Form layout="vertical" form={caroverview}>
+            <Form.Item
+              name="vin_number"
+              rules={[
                 {
                   required: true,
-                  message: "Please enter your Car condition",
+                  message: "Please enter your Car Vin Number",
                 },
-              ]}>
-              <Input placeholder="vin number ex:hjd63hfkfhf66373hdhf7" />
+              ]}
+            >
+              <Input
+                placeholder="vin number ex:hjd63hfkfhf66373hdhf7"
+                value={formData?.vin_number || ""}
+              />
             </Form.Item>
-              <Form.Item name="stocknumber">
+            <Form.Item name="stocknumber">
               <Input placeholder="stocknumber ex:hgh4g4h3" />
             </Form.Item>
             <Form.Item
               name="make"
-              rules={[{ required: true, message: "Please enter your car make" }]}
+              rules={[
+                { required: true, message: "Please enter your car make" },
+              ]}
             >
-              <Input placeholder="make ex:Jeep" />
+              <Input placeholder="make ex:Jeep" value={formData?.make || ""} />
             </Form.Item>
             <Form.Item
               name="model"
-              rules={[{ required: true, message: "Please enter your car model" }]}
-            >
-              <Input placeholder="model ex:Grand cherokee" />
-               </Form.Item>
-           <Form.Item
-              name="trim"
               rules={[
-                {
-                  required: true,
-                  message: "Please enter your Car trim",
-                },
+                { required: true, message: "Please enter your car model" },
               ]}
             >
+              <Input placeholder="model ex:Grand cherokee" />
+            </Form.Item>
+            <Form.Item name="trim">
               <Input placeholder="trim ex:Overland" />
             </Form.Item>
-          
+
             <Form.Item
               name="mileage"
-              rules={[{ required: true, message: "Please enter your Car mileage" }]}
-            >
-              <Input placeholder="mileage ex:100000" />
-            </Form.Item>
-           
-
-             <Form.Item
-              name="yom"
               rules={[
-                { required: true, message: "Please enter your date of birth" },
+                { required: true, message: "Please enter your Car mileage" },
+              ]}
+            >
+              <Input
+                placeholder="mileage ex:100000"
+                type="number"
+                min="0"
+                value={formData?.mileage || 0}
+              />
+            </Form.Item>
+
+            <Form.Item
+              name="year"
+              rules={[
+                { required: true, message: "Please enter your year of make" },
               ]}
             >
               <DatePicker
@@ -101,6 +156,7 @@ function RegistrationForm() {
                 }}
                 picker="year"
                 placeholder="Date of Make"
+                value={formData?.year ? dayjs(formData.year, "YYYY") : null}
               />
             </Form.Item>
 
@@ -114,8 +170,14 @@ function RegistrationForm() {
         <fieldset>
           <h2 className="fs-title">Car Performance</h2>
           <h3 className="fs-subtitle">Engine-Transmission</h3>
-          <Form layout="vertical">
-              <Form.Item
+          <Form
+            layout="vertical"
+            form={carperformance}
+            initialValues={{
+              transmission: formData?.transmission || "Automatic", // ✅ default selected option
+            }}
+          >
+            <Form.Item
               name="engine"
               rules={[
                 { required: true, message: "Please confirm your car engine" },
@@ -123,24 +185,30 @@ function RegistrationForm() {
             >
               <Input
                 placeholder="engine ex:292 hp 4.6L V8"
-             
+                value={formData?.engine || ""}
               />
             </Form.Item>
-              <Form.Item name="horsepower">
-              <Input placeholder="horse power ex:292hp" />
+            <Form.Item name="horse_power">
+              <Input
+                placeholder="horse power ex:292hp"
+                value={formData?.horse_power || ""}
+              />
             </Form.Item>
-                  <Form.Item
-              name="drivetrain"
-              rules={[
-                { required: true, message: "Please enter your Car drivetrain" },
-              ]}
-            >
-              <Input placeholder="drivetrain ex: four wheel drive" />
+            <Form.Item name="drivetrain">
+              <Input
+                placeholder="drivetrain ex: four wheel drive"
+                value={formData?.drivetrain || ""}
+              />
             </Form.Item>
-           
+
             <Form.Item
               name="transmission"
-              rules={[{ required: true, message: "Please select your car transmission" }]}
+              rules={[
+                {
+                  required: true,
+                  message: "Please select your car transmission",
+                },
+              ]}
             >
               <Select
                 placeholder="transmission"
@@ -155,25 +223,22 @@ function RegistrationForm() {
                 <Select.Option value="Other">Other</Select.Option>
               </Select>
             </Form.Item>
-          
 
-            <Form.Item
-              name="fuelconsumption"
-              rules={[{ required: true, message: "Please enter your car fuel consumption" }]}
-            >
-              <Input placeholder="fuelconsumption ex:100L/km" />
+            <Form.Item name="fuel_consumption">
+              <Input
+                placeholder="fuelconsumption ex:100L/km"
+                value={formData?.fuel_consumption || ""}
+              />
             </Form.Item>
-        
-            <Form.Item
-              name="fueltype"
-              rules={[
-                { required: true, message: "Please enter Car fuled type" },
-              ]}
-            >
-              <Input placeholder="fueltype ex:Gazoline" />
+
+            <Form.Item name="fuel_type">
+              <Input
+                placeholder="fueltype ex:Gazoline"
+                value={formData?.fuel_type || ""}
+              />
             </Form.Item>
             <Form.Item name="fuel_tank_size">
-              <Input placeholder="fuel tank size ex:85L"  />
+              <Input placeholder="fuel tank size ex:85L" />
             </Form.Item>
             <Button onClick={handlePrevious}>Previous</Button>
             <Button onClick={handleNext}>Next</Button>
@@ -186,50 +251,37 @@ function RegistrationForm() {
         <fieldset>
           <h2 className="fs-title">Additional Info</h2>
           <h3 className="fs-subtitle">Car condition</h3>
-          <Form layout="vertical">
-            <Form.Item name="condition"  rules={[
-                {
-                  required: true,
-                  message: "Please enter your Car condition",
-                },
-              ]}>
-              <Input placeholder="condition ex:new,used,used active" />
-            </Form.Item>
-       
-          
-           
-               <Form.Item
-              name="exteriorcolor"
-             
-            >
-              <Input placeholder="exteriorcolor ex:red" />
-            </Form.Item>
-                <Form.Item
-              name="interiorcolor"
-              rules={[
-                { required: true, message: "Please enter your Car interior color" },
-              ]}
-            >
+          <Form layout="vertical" form={carinfo}>
+            <Form.Item name="condition">
               <Input
-                placeholder="interiorcolor ex:black"
-              
+                placeholder="condition ex:new,used,used active"
+                value={formData?.condition || ""}
               />
             </Form.Item>
-               <Form.Item
-              name="bodytype"
-              rules={[
-                { required: true, message: "Please enter your Car interior color" },
-              ]}
-            >
+
+            <Form.Item name="exterior_color">
+              <Input
+                placeholder="exteriorcolor ex:red"
+                value={formData?.exterior_color || ""}
+              />
+            </Form.Item>
+            <Form.Item name="interior_color">
+              <Input
+                placeholder="interiorcolor ex:black"
+                value={formData?.interior_color || ""}
+              />
+            </Form.Item>
+            <Form.Item name="body_type">
               <Input
                 placeholder="bodytype ex:truck"
-              
+                value={formData?.body_type || ""}
               />
             </Form.Item>
             <Form.Item name="description">
-              <Input.TextArea placeholder="Description"  rules={[
-                { required: true, message: "Please enter Car" },
-              ]}/>
+              <Input.TextArea
+                placeholder="Description"
+                value={formData?.description || ""}
+              />
             </Form.Item>
             <Button onClick={handlePrevious}>Previous</Button>
             <Button onClick={handleNext}>Next</Button>
@@ -240,13 +292,12 @@ function RegistrationForm() {
       {currentStep === 3 && (
         <fieldset>
           <h2 className="fs-title">Additional Info</h2>
-          <h3 className="fs-subtitle">Child details</h3>
-          <Form layout="vertical">
-      
+          <h3 className="fs-subtitle">Car details</h3>
+          <Form layout="vertical" form={carimagesadditionalinfo}>
             <Button onClick={handlePrevious}>Previous</Button>
             <Button
               type="primary"
-              onClick={() => console.log("Form submitted")} // Add submission logic
+              onClick={() =>handleSubmit()} // Add submission logic
             >
               Submit
             </Button>

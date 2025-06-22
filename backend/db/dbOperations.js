@@ -1,11 +1,11 @@
 const knexInstance = require("./dbConfig");
 
-async function register(registerInfo) {
+async function registerInventory(registerInfo) {
   try {
     if (!registerInfo) {
       throw new Error("registration info is required to register");
     }
-    const result = await knexInstance("fun_bus.registration").insert(
+    const result = await knexInstance("inventory.inventory").insert(
       registerInfo
     );
     if (result) {
@@ -13,7 +13,7 @@ async function register(registerInfo) {
     }
     return result;
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     throw new Error(error);
   }
 }
@@ -46,4 +46,4 @@ async function getUserByEmail() {
   }
 }
 
-module.exports = { register, getUser };
+module.exports = { registerInventory, getUser };
