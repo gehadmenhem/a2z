@@ -3,13 +3,16 @@
 
 // https://ant.design/components/form
 import React, { useState } from "react";
+import { useNavigate } from 'react-router-dom';
 import "primeicons/primeicons.css";
 // const { MinusCircleOutlined, PlusOutlined } = icons;
-import { Input, Form, Button, DatePicker, Select, Space } from "antd";
+import { Input, Form, Button, DatePicker, Select,notification, Result } from "antd";
 import "./newform.css";
 import dayjs from "dayjs";
 import ImageUploader from "../UploadImages/ImageUploader";
+import api from "../../api/apiCalls"
 function RegistrationForm() {
+  const navigate=useNavigate()
   const [currentStep, setCurrentStep] = useState(0);
 
   const [caroverview] = Form.useForm();
@@ -18,6 +21,11 @@ function RegistrationForm() {
   const [carimagesadditionalinfo] = Form.useForm();
   const [formData, setformData] = useState({});
  const [imageFiles, setImageFiles] = useState([]);
+ const [loading, setLoading] = useState(false);
+
+ const handleNavigateToInventory=()=>{
+  navigate("/")
+ }
   const handleNext = () => {
     if (currentStep < 3) {
       if (currentStep === 0) {
@@ -69,32 +77,59 @@ function RegistrationForm() {
   };
 
   const handleSubmit=async()=>{
-    const values = await carimagesadditionalinfo.validateFields();
-    const formData = new FormData();
+    setLoading(true)
+    const formDataPictures = new FormData();
  
-    console.log(Object.entries(values))
-    Object.entries(values).forEach(([key, val]) => {
+    if (formData?.year) {
+  formData.year = dayjs(formData.year).format("YYYY");
+}
+    Object.entries(formData).forEach(([key, val]) => {
     
-        formData.append(key, val);
+        formDataPictures.append(key, val);
       });
        imageFiles.forEach((file) => {
-        formData.append("images", file.originFileObj);
+        formDataPictures.append("files", file.originFileObj);
       });
-       for (let pair of formData.entries()) {
-      console.log(pair[0], pair[1]);
-      // For files, you can also check name and type
-      if (pair[1] instanceof File) {
-        console.log("File name:", pair[1].name);
-        console.log("File type:", pair[1].type);
-      }
+     
+    try {
+     const registerResult=await api.register(formDataPictures)
+     console.log(registerResult)
+      notification.success({
+  message: 'Success',
+  description:  registerResult,
+  duration: 5,
+      });
+    } catch (error) {
+      console.log(error?.message)
+  notification.error({
+  message: 'Error',
+  description:  error?.message || "unknown error check with the administrator",
+  duration: 5, // display for 5 seconds
+});
+    
+    }finally{
+      
+      setformData({})// Move to the previous step
+      caroverview.resetFields();
+      carperformance.resetFields();
+      carinfo.resetFields();
+      carimagesadditionalinfo.resetFields();
+      setCurrentStep(currentStep+1)
+      setLoading(false)
     }
-    console.log("submit now")
+  
   }
 
   const handlePrevious = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1); // Move to the previous step
     }
+  };
+  const handleAddingCar = () => {
+   
+      setCurrentStep(0);
+   
+  
   };
   return (
     <div className="multi-step-form">
@@ -103,6 +138,7 @@ function RegistrationForm() {
         <li className={currentStep >= 1 ? "active" : ""}>Car Performance</li>
         <li className={currentStep >= 2 ? "active" : ""}>Additional Info</li>
         <li className={currentStep >= 3 ? "active" : ""}>Additional Info</li>
+        <li className={currentStep >= 4 ? "active" : ""}>Additional Info</li>
       </ul>
 
       {/* Step 1 */}
@@ -125,7 +161,7 @@ function RegistrationForm() {
                 value={formData?.vin_number || ""}
               />
             </Form.Item>
-            <Form.Item name="stocknumber">
+            <Form.Item name="stock_number">
               <Input placeholder="stocknumber ex:hgh4g4h3" />
             </Form.Item>
             <Form.Item
@@ -321,10 +357,19 @@ function RegistrationForm() {
 
             <Button onClick={handlePrevious}>Previous</Button>
 
-            <Button type="primary" htmlType="submit">
+            <Button type="primary" htmlType="submit"  loading={loading}>
               Submit
             </Button>
           </Form>
+        </fieldset>
+      )}
+        {currentStep === 4 && (
+        <fieldset>
+          <h2 className="fs-title">Successfully added the car </h2>
+          <h3 className="fs-subtitle">thanks for using our systemc</h3>
+          <h1>click here for adding new car</h1>
+           <Button onClick={handleAddingCar}>Add new Car</Button>
+           <Button onClick={handleNavigateToInventory}>Navigate to Inventory</Button>
         </fieldset>
       )}
     </div>

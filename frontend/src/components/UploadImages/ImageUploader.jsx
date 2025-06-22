@@ -32,13 +32,14 @@ const ImageUploader = ({ fileList, setFileList }) => {
   return (
     <>
       <Upload
+      multiple
         listType="picture-card"
         fileList={fileList}
         onPreview={handlePreview}
         onChange={handleChange}
         beforeUpload={() => false} // prevent auto-upload
       >
-        {fileList.length >= 8 ? null : <PlusOutlined />}
+       <PlusOutlined />
       </Upload>
 
       <Modal

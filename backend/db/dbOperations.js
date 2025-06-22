@@ -1,17 +1,32 @@
 const knexInstance = require("./dbConfig");
 
-async function registerInventory(registerInfo) {
+async function registerInventory(registerInfo,base64Images) {
   try {
     if (!registerInfo) {
       throw new Error("registration info is required to register");
     }
     const result = await knexInstance("inventory.inventory").insert(
       registerInfo
-    );
-    if (result) {
-      return "record is registered successfully";
+    ).returning('id');
+    if (result && result.length>=1) {
+
+      try {
+        const imagesToInsert = base64Images.map((base64Str) => ({
+    inventory_id: result[0].id,
+    image: base64Str,
+  }));
+    await knexInstance.transaction(async (trx) => {
+      await trx('inventory.images').insert(imagesToInsert);
+    });
+   
+  } catch (error) {
+    console.error('Error inserting images:', error);
+    throw error;
+  }
+    
     }
-    return result;
+   
+     return('Data inserted successfully');
   } catch (error) {
     // console.log(error);
     throw new Error(error);
