@@ -8,6 +8,7 @@ import "primeicons/primeicons.css";
 import { Input, Form, Button, DatePicker, Select, Space } from "antd";
 import "./newform.css";
 import dayjs from "dayjs";
+import ImageUploader from "../UploadImages/ImageUploader";
 function RegistrationForm() {
   const [currentStep, setCurrentStep] = useState(0);
 
@@ -16,7 +17,7 @@ function RegistrationForm() {
   const [carinfo] = Form.useForm();
   const [carimagesadditionalinfo] = Form.useForm();
   const [formData, setformData] = useState({});
-
+ const [imageFiles, setImageFiles] = useState([]);
   const handleNext = () => {
     if (currentStep < 3) {
       if (currentStep === 0) {
@@ -67,8 +68,27 @@ function RegistrationForm() {
     }
   };
 
-  const handleSubmit=()=>{
-    console.log(formData)
+  const handleSubmit=async()=>{
+    const values = await carimagesadditionalinfo.validateFields();
+    const formData = new FormData();
+ 
+    console.log(Object.entries(values))
+    Object.entries(values).forEach(([key, val]) => {
+    
+        formData.append(key, val);
+      });
+       imageFiles.forEach((file) => {
+        formData.append("images", file.originFileObj);
+      });
+       for (let pair of formData.entries()) {
+      console.log(pair[0], pair[1]);
+      // For files, you can also check name and type
+      if (pair[1] instanceof File) {
+        console.log("File name:", pair[1].name);
+        console.log("File type:", pair[1].type);
+      }
+    }
+    console.log("submit now")
   }
 
   const handlePrevious = () => {
@@ -293,12 +313,15 @@ function RegistrationForm() {
         <fieldset>
           <h2 className="fs-title">Additional Info</h2>
           <h3 className="fs-subtitle">Car details</h3>
-          <Form layout="vertical" form={carimagesadditionalinfo}>
+
+          <Form layout="vertical" form={carimagesadditionalinfo} onFinish={handleSubmit}>
+            <Form.Item label="Upload Images">
+              <ImageUploader fileList={imageFiles} setFileList={setImageFiles} />
+            </Form.Item>
+
             <Button onClick={handlePrevious}>Previous</Button>
-            <Button
-              type="primary"
-              onClick={() =>handleSubmit()} // Add submission logic
-            >
+
+            <Button type="primary" htmlType="submit">
               Submit
             </Button>
           </Form>
