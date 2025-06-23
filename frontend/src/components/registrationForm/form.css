@@ -50,3 +50,10 @@ body {
     min-width: 0;
   }
 }
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px; /* or whatever spacing you prefer */
+  width: 100%;
+}

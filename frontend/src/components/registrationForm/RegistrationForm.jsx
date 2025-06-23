@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import "primeicons/primeicons.css";
 // const { MinusCircleOutlined, PlusOutlined } = icons;
-import { Input, Form, Button, DatePicker, Select,notification, Result } from "antd";
+import { Input, Form, Button, DatePicker, Select,notification, Result, message } from "antd";
 import "./newform.css";
 import dayjs from "dayjs";
 import ImageUploader from "../UploadImages/ImageUploader";
@@ -40,6 +40,11 @@ function RegistrationForm() {
             setCurrentStep(currentStep + 1); // ✅ Only advance if valid
           })
           .catch((errorInfo) => {
+            notification.success({
+  message: 'Info',
+  description:  'please start enter data to proceed',
+  duration: 5,
+      });
             console.log("Validation failed:", errorInfo);
           });
       } else if (currentStep === 1) {
@@ -53,7 +58,11 @@ function RegistrationForm() {
             }));
             setCurrentStep(currentStep + 1); // ✅ Only advance if valid
           })
-          .catch((errorInfo) => {
+          .catch((errorInfo) => { notification.success({
+  message: 'Info',
+  description:  'please start enter data to proceed',
+  duration: 5,
+      });
             console.log("Validation failed:", errorInfo);
           });
       } else if (currentStep === 2) {
@@ -85,7 +94,9 @@ function RegistrationForm() {
 }
     Object.entries(formData).forEach(([key, val]) => {
     
-        formDataPictures.append(key, val);
+         if (val !== undefined && val !== null && val !== '') {
+    formDataPictures.append(key, val);
+  }
       });
        imageFiles.forEach((file) => {
         formDataPictures.append("files", file.originFileObj);
@@ -93,13 +104,33 @@ function RegistrationForm() {
      
     try {
      const registerResult=await api.register(formDataPictures)
-     console.log(registerResult)
-      notification.success({
+   if(registerResult){
+     notification.success({
   message: 'Success',
   description:  registerResult,
   duration: 5,
       });
+        setLoading(false)
+     setformData({})// Move to the previous step
+      caroverview.resetFields();
+      carperformance.resetFields();
+      carinfo.resetFields();
+      carimagesadditionalinfo.resetFields();
+        setImageFiles([])
+      setCurrentStep(currentStep+1)
+    
+    
+   }
+   else{
+    notification.error({
+  message: 'Error',
+  description:  "unknown error check with the administrator",
+  duration: 5, // display for 5 seconds
+});
+   }
+     
     } catch (error) {
+       setLoading(false)
       console.log(error?.message)
   notification.error({
   message: 'Error',
@@ -107,15 +138,6 @@ function RegistrationForm() {
   duration: 5, // display for 5 seconds
 });
     
-    }finally{
-      
-      setformData({})// Move to the previous step
-      caroverview.resetFields();
-      carperformance.resetFields();
-      carinfo.resetFields();
-      carimagesadditionalinfo.resetFields();
-      setCurrentStep(currentStep+1)
-      setLoading(false)
     }
   
   }
@@ -216,14 +238,14 @@ function RegistrationForm() {
               />
             </Form.Item>
 
-            <Button onClick={handleNext}>Next</Button>
+            <Button onClick={handleNext} type="primary">Next</Button>
           </Form>
         </fieldset>
       )}
 
       {/* Step 2 */}
       {currentStep === 1 && (
-        <fieldset>
+        <fieldset >
           <h2 className="fs-title">Car Performance</h2>
           <h3 className="fs-subtitle">Engine-Transmission</h3>
           <Form
@@ -296,54 +318,64 @@ function RegistrationForm() {
             <Form.Item name="fuel_tank_size">
               <Input placeholder="fuel tank size ex:85L" />
             </Form.Item>
-            <Button onClick={handlePrevious}>Previous</Button>
-            <Button onClick={handleNext}>Next</Button>
+           <div className="button-row">
+        <Button onClick={handlePrevious}>Previous</Button>
+        <Button type="primary" onClick={handleNext}>Next</Button>
+      </div>
           </Form>
         </fieldset>
       )}
 
       {/* Step 3 */}
-      {currentStep === 2 && (
-        <fieldset>
-          <h2 className="fs-title">Additional Info</h2>
-          <h3 className="fs-subtitle">Car condition</h3>
-          <Form layout="vertical" form={carinfo}>
-            <Form.Item name="condition">
-              <Input
-                placeholder="condition ex:new,used,used active"
-                value={formData?.condition || ""}
-              />
-            </Form.Item>
+{currentStep === 2 && (
+  <fieldset >
+    <h2 className="fs-title">Additional Info</h2>
+    <h3 className="fs-subtitle">Car condition</h3>
 
-            <Form.Item name="exterior_color">
-              <Input
-                placeholder="exteriorcolor ex:red"
-                value={formData?.exterior_color || ""}
-              />
-            </Form.Item>
-            <Form.Item name="interior_color">
-              <Input
-                placeholder="interiorcolor ex:black"
-                value={formData?.interior_color || ""}
-              />
-            </Form.Item>
-            <Form.Item name="body_type">
-              <Input
-                placeholder="bodytype ex:truck"
-                value={formData?.body_type || ""}
-              />
-            </Form.Item>
-            <Form.Item name="description">
-              <Input.TextArea
-                placeholder="Description"
-                value={formData?.description || ""}
-              />
-            </Form.Item>
-            <Button onClick={handlePrevious}>Previous</Button>
-            <Button onClick={handleNext}>Next</Button>
-          </Form>
-        </fieldset>
-      )}
+    <Form layout="vertical" form={carinfo} >
+      <Form.Item name="condition">
+        <Input
+          placeholder="Condition e.g. new, used"
+          value={formData?.condition || ""}
+        />
+      </Form.Item>
+
+      <Form.Item name="exterior_color">
+        <Input
+          placeholder="Exterior color e.g. red"
+          value={formData?.exterior_color || ""}
+        />
+      </Form.Item>
+
+      <Form.Item name="interior_color">
+        <Input
+          placeholder="Interior color e.g. black"
+          value={formData?.interior_color || ""}
+        />
+      </Form.Item>
+
+      <Form.Item name="body_type">
+        <Input
+          placeholder="Body type e.g. truck"
+          value={formData?.body_type || ""}
+        />
+      </Form.Item>
+
+      <Form.Item name="description">
+        <Input.TextArea
+          placeholder="Description"
+          value={formData?.description || ""}
+        />
+      </Form.Item>
+
+      {/* Buttons aligned left and right */}
+      <div className="button-row">
+        <Button onClick={handlePrevious}>Previous</Button>
+        <Button type="primary" onClick={handleNext}>Next</Button>
+      </div>
+    </Form>
+  </fieldset>
+)}
       {/* Step 4 */}
       {currentStep === 3 && (
         <fieldset>
@@ -354,12 +386,13 @@ function RegistrationForm() {
             <Form.Item label="Upload Images">
               <ImageUploader fileList={imageFiles} setFileList={setImageFiles} />
             </Form.Item>
-
+<div className="button-row">
             <Button onClick={handlePrevious}>Previous</Button>
 
             <Button type="primary" htmlType="submit"  loading={loading}>
               Submit
             </Button>
+            </div>
           </Form>
         </fieldset>
       )}

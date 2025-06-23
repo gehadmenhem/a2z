@@ -21,7 +21,6 @@ router.route("/register").post(upload.array("files", 10), async (req, res) => {
   try {
     console.log("Body:", req.body); // text fields
     console.log("Files:", req.files); // image files
-
     const {
       make,
       mileage,
@@ -48,6 +47,9 @@ router.route("/register").post(upload.array("files", 10), async (req, res) => {
       );
     }
     const carData=req?.body
+    if(!req.files || req.files.length===0 ){
+      throw new Error("image is empty")
+    }
     const base64Images = req.files.map(file => file.buffer.toString('base64'));
 
    
