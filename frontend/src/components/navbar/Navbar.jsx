@@ -60,6 +60,17 @@ function Navbar() {
                 SignUp
               </NavLink>
             </li>
+             <li>
+              <NavLink
+                to="/inventory"
+                className={({ isActive }) =>
+                  isActive ? "nav-links" : "nav-links"
+                }
+                onClick={closeMobileMenu}
+              >
+                Inventory
+              </NavLink>
+            </li>
             <li>
               <NavLink
                 to="/aboutus"

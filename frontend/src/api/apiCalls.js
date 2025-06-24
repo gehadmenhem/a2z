@@ -23,4 +23,24 @@ const register = async (data) => {
   }
 };
 
-export default { register };
+
+const getAllinventory = async () => {
+  try {
+    const apiUrl = config.apiUrl;
+
+    const result = await axios.post(`${apiUrl}/inventory`);
+
+    if (result?.status === 200) {
+      return result.data;
+    } else {
+      throw new Error("something went wrong while getting the inventory");
+    }
+  } catch (error) {
+    const message =
+      error?.response?.data?.error || error.message || "getting Inventory failed";
+    console.error("gettin Inventory error:", message);
+    throw new Error(message);
+  }
+};
+
+export default { register,getAllinventory };

@@ -1,5 +1,6 @@
 import "./App.css";
 import Home from "./pages/MainPage";
+import Inventory from "./pages/InventoryPage";
 import AboutUs from "./components/aboutus/AboutUs";
 import RegistrationPage from "./pages/RegistrationPage";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
         element: <RegistrationPage />,
       },
       {
+        path: "inventory",
+        element: <Inventory />,
+      },
+       {
         path: "aboutus",
         element: <AboutUs />,
       },

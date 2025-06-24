@@ -7,12 +7,12 @@ async function registerInventory(registerInfo,base64Images) {
     }
     const result = await knexInstance("inventory.inventory").insert(
       registerInfo
-    ).returning('id');
+    ).returning('vin_number');
     if (result && result.length>=1) {
 
       try {
         const imagesToInsert = base64Images.map((base64Str) => ({
-    inventory_id: result[0].id,
+    vin_number: result[0].vin_number,
     image: base64Str,
   }));
     await knexInstance.transaction(async (trx) => {
@@ -47,6 +47,40 @@ async function getUser() {
   }
 }
 
+async function getInventory(){
+  try {
+     const result = await knexInstance
+      .select("*")
+      .from("inventory.inventory")
+      
+
+    return result || [];
+    
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+
+async function getInventoryImages(vin_number){
+  try {
+   
+    if(!vin_number){
+      throw new Error("validation error:vin_number is required to get the car images")
+    }
+     const result = await knexInstance
+      .select("*")
+      .from("inventory.images")
+      .where(vin_number)
+      
+
+    return result || [];
+    
+  } catch (error) {
+    console.log(error)
+    throw new Error(error)
+  }
+}
+
 async function getUserByEmail() {
   try {
     const result = await knexInstance
@@ -61,4 +95,4 @@ async function getUserByEmail() {
   }
 }
 
-module.exports = { registerInventory, getUser };
+module.exports = { registerInventory, getUser,getInventory,getInventoryImages };

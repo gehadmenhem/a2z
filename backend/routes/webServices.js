@@ -3,8 +3,8 @@ const bodyParser = require("body-parser");
 const app = express();
 const router = express.Router();
 const multer =require("multer")
-const { registerInventory, getUser } = require("../db/dbOperations");
-const {storeImagebase64}=require("../controller/storeImages/storeImage")
+const { registerInventory, getUser, getInventory,getInventoryImages } = require("../db/dbOperations");
+const {base64ImageToBuffer} = require("../controller/getImages/getImagesConverttoBuffer")
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use("/", router);
@@ -68,7 +68,39 @@ router.route("/register").get(async (req, res) => {
     res.status(200).json(result);
   } catch (error) {
     console.log(error);
-    res.status(400).send(error);
+    res.status(500).json({ error: error?.message || error });
+  }
+});
+
+router.route("/inventory").get(async (req, res) => {
+  try {
+    const result = await getInventory();
+    res.status(200).json(result);
+  } catch (error) {
+    console.log(error);
+   res.status(500).json({ error: error?.message || error });
+  }
+});
+
+router.route("/inventoryImages").post(async (req, res) => {
+  try {
+    console.log(req.body)
+    const {vin_number}=req.body
+    if(!vin_number ){
+      throw new Error("validation error: vin number is required to get the car Images")
+    }
+let allImages=[]
+    const result = await getInventoryImages({vin_number});
+    for(const imageObj of result){
+       const ImageBuffer=await base64ImageToBuffer(imageObj.image)
+       let newImageData={vin_number:imageObj?.vin_number,imageBuffer:ImageBuffer}
+       allImages.push(newImageData)
+    }
+   console.log(allImages)
+    res.status(200).json(allImages);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: error?.message || error });
   }
 });
 

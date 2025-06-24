@@ -42,6 +42,23 @@ process.on("SIGINT", (err, origin) => {
 });
 app.use("/", webServiceRouter);
 const httpServer = http.createServer(app);
+function getMemoryUsage() {
+  const memoryUsage = process.memoryUsage();
+
+  const toMB = (bytes) => (bytes / 1024 / 1024).toFixed(2); // Convert bytes to MB
+
+  return {
+    rss: `${toMB(memoryUsage.rss)} MB`,
+    heapTotal: `${toMB(memoryUsage.heapTotal)} MB`,
+    heapUsed: `${toMB(memoryUsage.heapUsed)} MB`,
+    external: `${toMB(memoryUsage.external)} MB`,
+    arrayBuffers: `${toMB(memoryUsage.arrayBuffers)} MB`
+  };
+}
+setInterval(() => {
+  
+  console.log('Memory Usage:', getMemoryUsage());
+}, 2000)
 
 httpServer.listen(PORT, () => {
   console.log("http server is running on port: ", PORT);
