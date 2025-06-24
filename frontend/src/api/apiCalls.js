@@ -28,10 +28,10 @@ const getAllinventory = async () => {
   try {
     const apiUrl = config.apiUrl;
 
-    const result = await axios.post(`${apiUrl}/inventory`);
+    const result = await axios.get(`${apiUrl}/inventory`);
 
     if (result?.status === 200) {
-      return result.data;
+      return result.data || [];
     } else {
       throw new Error("something went wrong while getting the inventory");
     }
