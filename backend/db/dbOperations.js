@@ -49,11 +49,21 @@ async function getUser() {
 
 async function getInventory(){
   try {
-     const result = await knexInstance
-      .select("*")
-      .from("inventory.inventory")
-      
+    const result = await knexInstance.select("i.*",
+    knexInstance("inventory.images")
+      .count("*")
+      .whereRaw("images.vin_number = i.vin_number")
+      .as("image_count"),
+    knexInstance("inventory.images")
+      .select("image")
+      .whereRaw("inventory.images.vin_number = i.vin_number")
+      .orderBy("id", "asc")
+      .limit(1)
+      .as("first_image")
+  )
+  .from("inventory.inventory as i");
 
+console.log(result)
     return result || [];
     
   } catch (error) {

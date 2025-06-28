@@ -97,6 +97,7 @@ let allImages=[]
        allImages.push(newImageData)
     }
    console.log(allImages)
+   
     res.status(200).json(allImages);
   } catch (error) {
     console.log(error);
