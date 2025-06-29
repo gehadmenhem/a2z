@@ -73,7 +73,11 @@ function InventoryImages() {
       <h1>Check Out Our Inventory!</h1>
 
       {/* === Filters & Sort === */}
-      <div style={{ display: "flex", gap: "1rem", padding: "1rem 2rem" }}>
+      <div style={{  display: "flex", 
+  gap: "1rem", 
+  padding: "1rem 2rem", 
+  alignItems: "center", 
+  justifyContent: "center"  }}>
         <Select
           allowClear
           placeholder="Filter by Make"
@@ -87,7 +91,7 @@ function InventoryImages() {
           ))}
         </Select>
 
-        <Select
+        {/* <Select
           allowClear
           placeholder="Filter by Status"
           onChange={(value) => setStatusFilter(value)}
@@ -95,7 +99,7 @@ function InventoryImages() {
         >
           <Option value="AVAILABLE">Available</Option>
           <Option value="SOLD">Sold</Option>
-        </Select>
+        </Select> */}
 
         <Select
           placeholder="Sort By"

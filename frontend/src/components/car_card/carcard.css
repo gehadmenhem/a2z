@@ -1,15 +1,15 @@
 /* ===== Grid Layout ===== */
 .card-grid {
   display: grid;
-  gap: 2rem;
-  padding: 2rem;
+  gap: 1rem;
+  padding: 1rem;
   justify-content: center;
   align-items: center;
 }
 
 @media (min-width: 992px) {
   .card-grid {
-    grid-template-columns: repeat(2, 1fr); /* fewer per row = bigger cards */
+    grid-template-columns: repeat(4, 1fr); /* fewer per row = bigger cards */
   }
 }
 

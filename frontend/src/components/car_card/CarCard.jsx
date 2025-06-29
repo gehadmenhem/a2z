@@ -42,7 +42,7 @@ export default function CarCard({
               style={{ cursor: "pointer" }}
             />
             <div className="card__image-count">
-              📷 1 / {imageCount}
+                  📷   1 / {imageCount}
             </div>
             {!status && (
               <span className={`card__ribbon ${status}`}>
@@ -63,10 +63,10 @@ export default function CarCard({
                 <span className="new-price">{price} CAD</span>
               )}
             </h5>
-            <p className={`card__description ${showMore ? "expanded" : ""}`}>
+            {/* <p className={`card__description ${showMore ? "expanded" : ""}`}>
               {displayedText}
-            </p>
-            {isLong && (
+            </p> */}
+            {/* {isLong && (
               <span
                 className="card__toggle"
                 onClick={(e) => {
@@ -76,7 +76,7 @@ export default function CarCard({
               >
                 {showMore ? "Show less" : "... Show more"}
               </span>
-            )}
+            )} */}
           </div>
         </Link>
       </li>

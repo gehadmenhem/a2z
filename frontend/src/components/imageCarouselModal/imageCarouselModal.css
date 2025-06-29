@@ -1,30 +1,89 @@
-/* Disable image zoom on hover */
-.slick-slide img:hover {
-  transform: none;
+/* Hide scrollbars but allow scroll */
+.hidden-scroll {
+  overflow-y: auto;
+  max-height: 80vh;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hidden-scroll::-webkit-scrollbar {
+  display: none;
 }
 
-/* Make the modal close "X" button white and larger */
+/* Base modal size (desktop-friendly) */
+.responsive-modal {
+  width: 80% !important;
+  max-width: 800px !important;
+  margin: 0 auto;
+}
+
+/* Mobile (≤768px): smaller modal */
+@media (max-width: 768px) {
+  .responsive-modal .ant-modal {
+    width: 95% !important;
+    max-width: 95% !important;
+  }
+
+  .carousel-image {
+    height: 250px !important;
+  }
+
+  .descriptions-section {
+    padding: 12px;
+  }
+
+  .ant-modal-close {
+    width: 32px;
+    height: 32px;
+    top: 4px;
+    right: 4px;
+  }
+
+  .ant-modal-close-x {
+    font-size: 18px;
+    line-height: 32px;
+  }
+}
+
+/* Very small devices (≤360px) */
+@media (max-width: 360px) {
+  .carousel-image {
+    height: 180px !important;
+  }
+
+  .responsive-modal .ant-modal {
+    width: 98% !important;
+  }
+}
+
+/* Carousel image */
+.carousel-image {
+  width: 100%;
+  height: 400px;
+  object-fit: contain;
+}
+
+/* Modal body background */
+.ant-modal-body {
+  padding: 0;
+  background-color: rgb(165, 152, 152);
+}
+
+/* Close button */
 .ant-modal-close {
-  top: 6px;
-  right: 6px;
-  width: 36px;
-  height: 36px;
-  background-color: rgb(189, 13, 13) !important;
+  background-color: rgb(235, 115, 115) !important;
   border-radius: 50%;
   z-index: 1001;
 }
-
 .ant-modal-close-x {
   color: white !important;
   font-size: 20px !important;
-  line-height: 36px;
   text-align: center;
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Optional: improve arrow size & spacing (if needed) */
+/* Arrows */
 .slick-prev,
 .slick-next {
   width: 50px;
@@ -36,26 +95,50 @@
   align-items: center;
   z-index: 1000;
 }
-
 .slick-prev::before,
 .slick-next::before {
   color: white;
   font-size: 24px;
 }
 
-/* Optional: adjust dots (indicator) styling */
+/* Carousel dots */
 .slick-dots li button:before {
   color: white;
   opacity: 0.5;
 }
-
 .slick-dots li.slick-active button:before {
   opacity: 1;
-  color: #1890ff; /* blue active dot */
+  color: #1890ff;
 }
 
-/* Optional: remove padding inside the modal for full image width */
-.ant-modal-body {
-  padding: 0;
-  background-color: black;
+
+.image-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  user-select: none;
+  pointer-events: none; /* optional: lets clicks pass through */
+}
+.card__model {
+  margin: 0;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 200;
+  color: #151a1f;
+}
+.old-price {
+  text-decoration: line-through;
+  color: #a70505;
+  margin-right: 0.5rem;
+  font-weight: 300;
+}
+
+.new-price {
+  color: #022c04; /* red or sale color */
+  font-weight: bold;
 }
