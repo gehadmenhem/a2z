@@ -3,62 +3,39 @@ import "./card.css";
 import CardItem from "./CardItem";
 
 function Cards() {
+  
   return (
     <div className="cards">
-      <h1>Check out these EPIC Destinations!</h1>
+      <h1>Your One-Stop Shop for Auto Repair, Tires, Inventory & Autobody</h1>
       <div className="cards__container">
         <div className="cards__wrapper">
           <ul className="cards__items">
             <CardItem
-              src="images/img-9.jpg"
-              text="Explore the hidden waterfall deep inside the Amazon Jungle"
-              label="Adventure"
-              path="/services"
+              src="images/CAR_INVENTORY.PNG"
+              text="Easily manage and sell cars with organized listings, detailed info, and filters to help buyers find vehicles quickly."
+              label="Inventory"
+              path="/inventory"
             />
             <CardItem
-              src="images/img-2.jpg"
-              text="Travel through the Islands of Bali in a Private Cruise"
-              label="Luxury"
-              path="/services"
+              src="images/AUTOBODY.PNG"
+              text="Professional autobody services including collision repair, painting, and detailing. Restore your vehicle’s look and performance with expert care."
+              label="Auto Body"
+              path="/autobody"
             />
 
             <CardItem
-              src="images/img-3.jpg"
-              text="Set Sail in the Atlantic Ocean visiting Uncharted Waters"
-              label="Mystery"
-              path="/services"
+              src="images/MECHANIC.PNG"
+              text="Skilled mechanic services for all vehicle types, including diagnostics, repairs, and maintenance to keep your car running smoothly and safely."
+              label="Mechanic & Change Oil"
+              path="/mechanic"
             />
             <CardItem
-              src="images/img-4.jpg"
-              text="Experience Football on Top of the Himilayan Mountains"
-              label="Adventure"
-              path="/products"
+              src="images/TIRES.PNG"
+              text="Expert tire services and precise wheel alignment to improve handling, safety, and tire life for a smoother, safer drive."
+              label="Tires wheel Alignment"
+              path="/tires"
             />
-            <CardItem
-              src="images/img-8.jpg"
-              text="Ride through the Sahara Desert on a guided camel tour"
-              label="Adrenaline"
-              path="/sign-up"
-            />
-
-            <CardItem
-              src="images/img-3.jpg"
-              text="Set Sail in the Atlantic Ocean visiting Uncharted Waters"
-              label="Mystery"
-              path="/services"
-            />
-            <CardItem
-              src="images/img-4.jpg"
-              text="Experience Football on Top of the Himilayan Mountains"
-              label="Adventure"
-              path="/products"
-            />
-            <CardItem
-              src="images/img-8.jpg"
-              text="Ride through the Sahara Desert on a guided camel tour"
-              label="Adrenaline"
-              path="/sign-up"
-            />
+          
           </ul>
         </div>
       </div>

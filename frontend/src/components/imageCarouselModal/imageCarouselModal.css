@@ -65,12 +65,12 @@
 /* Modal body background */
 .ant-modal-body {
   padding: 0;
-  background-color: rgb(165, 152, 152);
+  background-color: rgba(145, 141, 141, 0.247);
 }
 
 /* Close button */
 .ant-modal-close {
-  background-color: rgb(235, 115, 115) !important;
+  background-color: rgb(235, 45, 45) !important;
   border-radius: 50%;
   z-index: 1001;
 }

@@ -35,6 +35,10 @@ function InventoryImages() {
     getInventory();
   }, []);
 
+   useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
+
   // Filter and sort
   useEffect(() => {
     let result = [...inventoryData];
