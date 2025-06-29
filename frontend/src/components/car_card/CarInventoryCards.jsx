@@ -15,7 +15,7 @@ function InventoryImages() {
   const [sortBy, setSortBy] = useState("year-desc");
 
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 6;
+  const pageSize = 8;
 
   // Fetch inventory on mount
   useEffect(() => {
@@ -40,7 +40,7 @@ function InventoryImages() {
     let result = [...inventoryData];
 
     if (makeFilter) {
-      result = result.filter((item) => item.make === makeFilter);
+      result = result.filter((item) => item.make.toUpperCase() === makeFilter);
     }
 
     if (statusFilter) {
@@ -66,7 +66,7 @@ function InventoryImages() {
   const paginatedItems = filteredData.slice(startIndex, startIndex + pageSize);
 
   // Unique makes
-  const uniqueMakes = [...new Set(inventoryData.map((i) => i.make))];
+  const uniqueMakes = [...new Set(inventoryData.map((i) => i.make?.toUpperCase()))];
 
   return (
     <div className="cards">
@@ -81,8 +81,8 @@ function InventoryImages() {
           style={{ width: 200 }}
         >
           {uniqueMakes.map((make) => (
-            <Option key={make} value={make}>
-              {make}
+            <Option key={make.toUpperCase()} value={make?.toUpperCase()}>
+              {make?.toUpperCase()}
             </Option>
           ))}
         </Select>
@@ -130,6 +130,7 @@ function InventoryImages() {
                 imageCount={item.image_count}
                 price={item?.price}
                 newPrice={item?.new_price}
+                carInfo={item}
               />
             ))}
           </ul>

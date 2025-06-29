@@ -1,0 +1,61 @@
+/* Disable image zoom on hover */
+.slick-slide img:hover {
+  transform: none;
+}
+
+/* Make the modal close "X" button white and larger */
+.ant-modal-close {
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  background-color: rgb(189, 13, 13) !important;
+  border-radius: 50%;
+  z-index: 1001;
+}
+
+.ant-modal-close-x {
+  color: white !important;
+  font-size: 20px !important;
+  line-height: 36px;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Optional: improve arrow size & spacing (if needed) */
+.slick-prev,
+.slick-next {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.slick-prev::before,
+.slick-next::before {
+  color: white;
+  font-size: 24px;
+}
+
+/* Optional: adjust dots (indicator) styling */
+.slick-dots li button:before {
+  color: white;
+  opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+  opacity: 1;
+  color: #1890ff; /* blue active dot */
+}
+
+/* Optional: remove padding inside the modal for full image width */
+.ant-modal-body {
+  padding: 0;
+  background-color: black;
+}

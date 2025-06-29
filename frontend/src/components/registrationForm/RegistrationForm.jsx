@@ -183,9 +183,20 @@ function RegistrationForm() {
                 value={formData?.vin_number || ""}
               />
             </Form.Item>
-            <Form.Item name="stock_number">
-              <Input placeholder="stocknumber ex:hgh4g4h3" />
+             <Form.Item
+              name="price"
+              rules={[
+                { required: true, message: "Please enter your Car price" },
+              ]}
+            >
+              <Input
+                placeholder="price ex:100000"
+                type="number"
+                min="0"
+                value={formData?.price || 0}
+              />
             </Form.Item>
+          
             <Form.Item
               name="make"
               rules={[
@@ -333,6 +344,9 @@ function RegistrationForm() {
     <h3 className="fs-subtitle">Car condition</h3>
 
     <Form layout="vertical" form={carinfo} >
+        <Form.Item name="stock_number">
+              <Input placeholder="stocknumber ex:hgh4g4h3" />
+            </Form.Item>
       <Form.Item name="condition">
         <Input
           placeholder="Condition e.g. new, used"

@@ -27,7 +27,24 @@ function Navbar() {
       <nav className="navbar">
         <div className="navbar-container">
           <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
-            Fun Bus
+   <div
+  style={{
+    backgroundColor: "#fff",
+    padding: "0.1rem 0.2rem",
+    borderRadius: "5px",
+    display: "inline-block",
+    marginTop: "-10px", // moves it upward
+    marginLeft:"0"
+  }}
+>
+  <img
+    src="images/a2zwhite.png"
+    alt="A2Z Logo"
+    style={{ width: "100px", height: "50px" }}
+  />
+</div>
+
+           
           </Link>
           <div className="menu-icon" onClick={menuClick}>
             <i

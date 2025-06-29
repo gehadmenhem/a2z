@@ -43,4 +43,25 @@ const getAllinventory = async () => {
   }
 };
 
-export default { register,getAllinventory };
+const getinventoryImages = async (vin_number) => {
+  try {
+    const apiUrl = config.apiUrl;
+console.log(vin_number)
+    const result = await axios.post(`${apiUrl}/inventoryImages`,{vin_number:vin_number});
+
+    if (result?.status === 200) {
+      return result.data || [];
+    } else {
+      throw new Error("something went wrong while getting the inventory");
+    }
+  } catch (error) {
+    const message =
+      error?.response?.data?.error || error.message || "getting Inventory failed";
+    console.error("gettin Inventory error:", message);
+    throw new Error(message);
+  }
+};
+
+
+
+export default { register,getAllinventory,getinventoryImages };
