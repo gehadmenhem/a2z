@@ -2,7 +2,7 @@
 // https://www.bing.com/videos/riverview/relatedvideo?&q=ant+desin+form&&mid=96F489C67859E74A365396F489C67859E74A3653&&FORM=VRDGAR
 
 // https://ant.design/components/form
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import "primeicons/primeicons.css";
 // const { MinusCircleOutlined, PlusOutlined } = icons;
@@ -22,7 +22,9 @@ function RegistrationForm() {
   const [formData, setformData] = useState({});
  const [imageFiles, setImageFiles] = useState([]);
  const [loading, setLoading] = useState(false);
-
+   useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
  const handleNavigateToInventory=()=>{
   navigate("/")
  }
