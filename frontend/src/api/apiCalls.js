@@ -63,5 +63,18 @@ console.log(vin_number)
 };
 
 
+const sendEmail = async (emailData) => {
+  try {
+  
+  } catch (error) {
+    const message =
+      error?.response?.data?.error || error.message || "getting Inventory failed";
+    console.error("gettin Inventory error:", message);
+    throw new Error(message);
+  }
+};
 
-export default { register,getAllinventory,getinventoryImages };
+
+
+
+export default { register,getAllinventory,getinventoryImages,sendEmail };

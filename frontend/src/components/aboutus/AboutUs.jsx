@@ -20,7 +20,7 @@ export default function AboutUs() {
           </p>
         </div>
         <img
-          src="/images/about-sales.jpg"
+          src="/images/contactus_sales.png"
           alt="Car Sales"
         />
       </section>
@@ -31,7 +31,7 @@ export default function AboutUs() {
       {/* Section 2 */}
       <section className="about-section" aria-labelledby="mechanic-repair">
         <img
-          src="/images/about-mechanic.jpg"
+          src="/images/contactus_mechanic.jfif"
           alt="Mechanic Service"
         />
         <div>
@@ -63,7 +63,7 @@ export default function AboutUs() {
      <div className="divider-gray"></div>
       <section className="about-section" aria-labelledby="mechanic-repair">
         <img
-          src="/images/about-mechanic.jpg"
+          src="/images/contactus_tires.png"
           alt="Mechanic Service"
         />
         <div>
