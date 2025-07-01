@@ -1,5 +1,6 @@
 import React from "react";
-import { Form, Input, Button } from "antd";
+import api from "../../api/apiCalls";
+import { Form, Input, Button,notification } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPhone,
@@ -7,16 +8,52 @@ import {
   faMapMarkerAlt,
 } from "@fortawesome/free-solid-svg-icons";
 import "./contactus.css";
-
 const { TextArea } = Input;
 
 export default function ContactUs() {
   const [form] = Form.useForm();
 
-  const onFinish = (values) => {
-    console.log("Form submitted:", values);
-    // Add backend POST logic here
-  };
+
+const onFinish = () => {
+  form.validateFields()
+    .then(async (values) => {
+      try {
+        // Make POST request to backend
+        const response = await api.sendEmail(values)
+        // Show success notification
+        if (response) {
+          console.log(response)
+          notification.success({
+          message: 'Success',
+          description: response?.data || "email has bee sent successfully",
+          duration: 5,
+        });
+
+        // Optionally reset the form
+        form.resetFields();
+
+        }
+       
+      } catch (error) {
+        console.log(error)
+        // Handle server error
+        notification.error({
+          message: 'Error',
+          description: error.response?.data?.message || error?.message,
+          duration: 5,
+        });
+      }
+    })
+    .catch(() => {
+      // Form validation failed
+      notification.info({
+        message: 'Info',
+        description: 'Please fill in all required fields.',
+        duration: 5,
+      });
+    });
+};
+
 
   return (
     <div className="contact-container">

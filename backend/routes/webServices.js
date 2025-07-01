@@ -4,7 +4,8 @@ const app = express();
 const router = express.Router();
 const multer =require("multer")
 const { registerInventory, getUser, getInventory,getInventoryImages } = require("../db/dbOperations");
-const {base64ImageToBuffer} = require("../controller/getImages/getImagesConverttoBuffer")
+const { base64ImageToBuffer } = require("../controller/getImages/getImagesConverttoBuffer")
+const {sendEmail} = require("../controller/sendingEmails/sendEmail")
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use("/", router);
@@ -101,6 +102,22 @@ let allImages=[]
     res.status(200).json(allImages);
   } catch (error) {
     console.log(error);
+    res.status(500).json({ error: error?.message || error });
+  }
+});
+
+router.route("/sendEmail").post(async (req, res) => {
+  try {
+    console.log(req.body)
+    const {name,email,phone,message}=req.body.emailData
+    if(!name || !email || !message){
+      throw new Error("validation error: name ,email,message are required to contact us")
+    }
+     const result=await sendEmail(name,email,phone,message)
+   console.log(result)
+    res.status(200).json(result);
+  } catch (error) {
+    console.log(error?.message);
     res.status(500).json({ error: error?.message || error });
   }
 });

@@ -12,22 +12,13 @@ function Navbar() {
       <nav className="navbar">
         <div className="navbar-container">
           <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
-            <div
-              style={{
-                backgroundColor: "#fff",
-                padding: "0.1rem 0.2rem",
-                borderRadius: "5px",
-                display: "inline-block",
-                marginTop: "-10px",
-                marginLeft: "0",
-              }}
-            >
+          
               <img
-                src="images/a2zwhite.png"
+                src="images/a2zlog.jfif"
                 alt="A2Z Logo"
-                style={{ width: "100px", height: "50px" }}
+                style={{ width: "300px", height: "50px" }}
               />
-            </div>
+           
           </Link>
 
           <div className="menu-icon" onClick={menuClick}>

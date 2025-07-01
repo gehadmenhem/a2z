@@ -16,4 +16,8 @@ module.exports = Object.freeze({
       password: process.env.DB_PASSWORD,
     },
   },
+  emaiSender: {
+    senderEmail: process.env.EMAIL_SENDER,
+    password:process.env.PASSWORD
+  }
 });
