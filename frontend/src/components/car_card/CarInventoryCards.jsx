@@ -78,7 +78,7 @@ function InventoryImages() {
 
       {/* === Filters & Sort === */}
       <div style={{  display: "flex", 
-  gap: "1rem", 
+  gap: "0.5rem", 
   padding: "1rem 2rem", 
   alignItems: "center", 
   justifyContent: "center"  }}>

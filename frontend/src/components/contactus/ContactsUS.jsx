@@ -25,8 +25,8 @@ const onFinish = () => {
           console.log(response)
           notification.success({
           message: 'Success',
-          description: response?.data || "email has bee sent successfully",
-          duration: 5,
+          description: response?.data +"  please check your email" || "email has bee sent successfully please check your email",
+          duration: 3,
         });
 
         // Optionally reset the form
