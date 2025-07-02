@@ -7,6 +7,7 @@ function Cards() {
   return (
     <div className="cards">
       <h1>Your One-Stop Shop for Auto Repair, Tires, Inventory & Autobody</h1>
+      
       <div className="cards__container">
         <div className="cards__wrapper">
           <ul className="cards__items">

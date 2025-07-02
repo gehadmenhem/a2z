@@ -73,7 +73,7 @@ function InventoryImages() {
   const uniqueMakes = [...new Set(inventoryData.map((i) => i.make?.toUpperCase()))];
 
   return (
-    <div className="cards">
+    <div >
       <h1>Check Out Our Inventory!</h1>
 
       {/* === Filters & Sort === */}
