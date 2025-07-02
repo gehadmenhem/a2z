@@ -4,6 +4,7 @@ import Inventory from "./pages/InventoryPage";
 import AboutUsPage from "./pages/AboutUSPage";
 import ContactUsPage from "./pages/Contactuspage";
 import RegistrationPage from "./pages/RegistrationPage";
+import Autobody from "./pages/AutobodyPage";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import RootLayout from "./pages/Root";
 import ErrorPage from "./pages/ErrorPage";
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
          {
         path: "contactus",
         element: <ContactUsPage />,
+      },
+           {
+        path: "autobody",
+        element: <Autobody />,
       },
     ],
   },

@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect} from "react";
 import api from "../../api/apiCalls";
 import { Form, Input, Button,notification } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -12,7 +12,9 @@ const { TextArea } = Input;
 
 export default function ContactUs() {
   const [form] = Form.useForm();
-
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
 
 const onFinish = () => {
   form.validateFields()

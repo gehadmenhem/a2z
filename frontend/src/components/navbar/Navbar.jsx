@@ -13,11 +13,11 @@ function Navbar() {
         <div className="navbar-container">
           <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
           
-              <img
-                src="images/a2zlog.jfif"
-                alt="A2Z Logo"
-                style={{ width: "300px", height: "50px" }}
-              />
+          <img
+  src="images/a2zlogo.jfif"
+  alt="A2Z Logo"
+  className="a2z-logo"
+/>
            
           </Link>
 
