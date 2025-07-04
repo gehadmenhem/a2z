@@ -9,7 +9,14 @@
 
 html {
   height: 100%;
-  background: linear-gradient(rgba(7, 37, 1, 0.6), rgba(3, 52, 80, 0.6));
+   background: radial-gradient(
+  circle,
+  rgba(80, 80, 1, 0.1),
+  rgba(3, 2, 50, 0.5)
+);
+
+
+
 }
 
 body {
