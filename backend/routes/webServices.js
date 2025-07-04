@@ -17,6 +17,47 @@ router.use((req, res, next) => {
 router.route("/").get((req, res) => {
   res.send("server is up and running cannot Get");
 });
+//to be continue
+// const JWT_SECRET = 'your_jwt_secret_key';
+
+// app.post('/login', async (req, res) => {
+//   const { username, password } = req.body;
+//   const user = users.find(u => u.username === username);
+  
+//   if (!user || !await bcrypt.compare(password, user.password)) {
+//     return res.status(401).json({ message: 'Invalid credentials' });
+//   }
+
+//   const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '1d' });
+
+//   res.cookie('token', token, {
+//     httpOnly: true,
+//     sameSite: 'Lax',
+//     secure: false, // set to true in production with HTTPS
+//     maxAge: 24 * 60 * 60 * 1000
+//   });
+
+//   res.json({ message: 'Logged in successfully' });
+// });
+
+// app.get('/profile', (req, res) => {
+//   const token = req.cookies.token;
+//   if (!token) return res.status(401).json({ message: 'Not logged in' });
+
+//   try {
+//     const decoded = jwt.verify(token, JWT_SECRET);
+//     res.json({ user: decoded });
+//   } catch (err) {
+//     res.status(401).json({ message: 'Invalid token' });
+//   }
+// });
+
+// // Logout
+// app.post('/logout', (req, res) => {
+//   res.clearCookie('token');
+//   res.json({ message: 'Logged out' });
+// });
+
 
 router.route("/register").post(upload.array("files", 10), async (req, res) => {
   try {

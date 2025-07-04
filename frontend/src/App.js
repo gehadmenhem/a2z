@@ -8,6 +8,7 @@ import Autobody from "./pages/AutobodyPage";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import RootLayout from "./pages/Root";
 import ErrorPage from "./pages/ErrorPage";
+import MechanicRepairProcess from "./components/mechanic/mechanic";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
            {
         path: "autobody",
         element: <Autobody />,
+      },
+            {
+        path: "mechanic",
+        element: <MechanicRepairProcess />,
       },
     ],
   },
