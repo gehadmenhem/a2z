@@ -33,7 +33,7 @@ function Cards() {
             <CardItem
               src="images/TIRES.PNG"
               text="Expert tire services and precise wheel alignment to improve handling, safety, and tire life for a smoother, safer drive."
-              label="Tires wheel Alignment"
+              label="Tires and wheel Alignment"
               path="/tires"
             />
           

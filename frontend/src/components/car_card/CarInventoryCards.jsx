@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import CarCard from "./CarCard";
 import api from "../../api/apiCalls";
-import { notification, Select, Pagination } from "antd";
+import { notification, Select, Pagination,Empty } from "antd";
 import "./carcard.css";
 
 const { Option } = Select;
@@ -121,29 +121,37 @@ function InventoryImages() {
       </div>
 
       {/* === Inventory Cards === */}
-      <div className="cards__container">
-        <div className="cards__wrapper">
-          <ul className="card-grid">
-            {paginatedItems.map((item) => (
-              <CarCard
-                key={item.vin_number}
-                make={item.make}
-                imageBase64={item.first_image}
-                title={item.make}
-                label={item.model}
-                status={item.active}
-                description={item.description}
-                model={item.model}
-                year={item.year}
-                imageCount={item.image_count}
-                price={item?.price}
-                newPrice={item?.new_price}
-                carInfo={item}
-              />
-            ))}
-          </ul>
-        </div>
-      </div>
+    <div className="cards__container">
+  <div className="cards__wrapper">
+    {paginatedItems && paginatedItems.length > 0 ? (
+      <ul className="card-grid">
+        {paginatedItems.map((item) => (
+          <CarCard
+            key={item.vin_number}
+            make={item.make}
+            imageBase64={item.first_image}
+            title={item.make}
+            label={item.model}
+            status={item.active}
+            description={item.description}
+            model={item.model}
+            year={item.year}
+            imageCount={item.image_count}
+            price={item?.price}
+            newPrice={item?.new_price}
+            carInfo={item}
+          />
+        ))}
+      </ul>
+    ) : (
+      <Empty
+        description="No cars in inventory"
+        image={Empty.PRESENTED_IMAGE_SIMPLE}
+        style={{ padding: '2rem' }}
+      />
+    )}
+  </div>
+</div>
 
       {/* === Pagination === */}
       <div style={{ textAlign: "center", padding: "1rem" }}>

@@ -10,6 +10,7 @@ import RegistrationPage from "./pages/RegistrationPage";
 import LoginPage from "./pages/LoginPage";
 import Autobody from "./pages/AutobodyPage";
 import RootLayout from "./pages/Root";
+import TiresAndWheelPage from "./pages/TiresAndWheelPage";
 import ErrorPage from "./pages/ErrorPage";
 import MechanicRepairProcess from "./pages/MechanicPage";
 
@@ -65,6 +66,10 @@ const App = () => {
         {
           path: "login",
           element: <LoginPage />,
+        },
+         {
+          path: "tires",
+          element: <TiresAndWheelPage />,
         },
       ],
     },

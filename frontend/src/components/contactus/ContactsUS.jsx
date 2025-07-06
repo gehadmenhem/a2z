@@ -120,7 +120,7 @@ const onFinish = () => {
           <div className="info-item">
             <FontAwesomeIcon icon={faPhone} />
             <p>
-              <strong>Phone:</strong> (123) 456-7890
+              <strong>Phone:</strong> (403) 400-1224
             </p>
           </div>
           <div className="info-item">
@@ -132,7 +132,7 @@ const onFinish = () => {
           <div className="info-item">
             <FontAwesomeIcon icon={faMapMarkerAlt} />
             <p>
-              <strong>Address:</strong> 123 Main St, YourCity, YourState
+              <strong>Address:</strong> 4142 16 St SE, Calgary, AB T2G 3S1
             </p>
           </div>
 
