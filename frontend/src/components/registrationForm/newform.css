@@ -154,3 +154,21 @@ body {
   padding: 0 16px; /* Add horizontal padding if needed */
   width: 100%;
 }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two equal columns */
+  gap: 12px 24px;
+  margin-top: 20px;
+  text-align: left; /* Make sure text inside stays left-aligned */
+}
+
+.feature-checkbox {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

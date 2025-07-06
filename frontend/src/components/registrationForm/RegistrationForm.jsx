@@ -6,11 +6,23 @@ import React, { useState,useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import "primeicons/primeicons.css";
 // const { MinusCircleOutlined, PlusOutlined } = icons;
-import { Input, Form, Button, DatePicker, Select,notification, Result, message } from "antd";
+import { Input, Form, Button, DatePicker, Select,notification, Result, message ,Checkbox} from "antd";
 import "./newform.css";
 import dayjs from "dayjs";
 import ImageUploader from "../UploadImages/ImageUploader";
 import api from "../../api/apiCalls"
+const carFeatures = [
+  { name: 'remote_start', label: 'Remote Start' },
+  { name: 'remote_lock_unlock', label: 'Remote Lock/Unlock' },
+  { name: 'heated_steering_wheel', label: 'Heated Steering Wheel' },
+  { name: 'heated_ventilated_seats', label: 'Heated and Ventilated Seats' },
+  { name: 'camera_system', label: '360-Degree Camera System' },
+  { name: 'speed_alerts', label: 'Speed Alerts' },
+  { name: 'bluetooth', label: 'Bluetooth Connectivity' },
+  { name: 'carplay_android', label: 'Wireless Apple CarPlay & Android Auto' },
+  { name: 'screen_personalization', label: 'Control Screen Personalization' },
+  { name: 'multi_vehicle_control', label: 'Multiple Vehicle Control' },
+];
 function RegistrationForm() {
   const navigate=useNavigate()
   const [currentStep, setCurrentStep] = useState(0);
@@ -89,6 +101,8 @@ function RegistrationForm() {
 
   const handleSubmit=async()=>{
     setLoading(true)
+    const featuresValues = await carimagesadditionalinfo.validateFields();
+ 
     const formDataPictures = new FormData();
  
     if (formData?.year) {
@@ -105,6 +119,12 @@ function RegistrationForm() {
       });
      
     try {
+        if (featuresValues.features && Array.isArray(featuresValues.features)) {
+  const featuresArray = featuresValues.features;
+const pgArrayString = `{${featuresArray.map(f => `"${f}"`).join(",")}}`;
+formDataPictures.append("features", pgArrayString);
+
+}
      const registerResult=await api.register(formDataPictures)
    if(registerResult){
      notification.success({
@@ -396,9 +416,19 @@ function RegistrationForm() {
       {currentStep === 3 && (
         <fieldset>
           <h2 className="fs-title">Additional Info</h2>
-          <h3 className="fs-subtitle">Car details</h3>
-
+   <h3 className="fs-subtitle">Car Features</h3>
           <Form layout="vertical" form={carimagesadditionalinfo} onFinish={handleSubmit}>
+           <Form.Item name="features" label="Car Features">
+  <Checkbox.Group>
+    <div className="feature-grid">
+      {carFeatures.map((feature) => (
+        <Checkbox key={feature.name} value={feature.name}>
+          {feature.label}
+        </Checkbox>
+      ))}
+    </div>
+  </Checkbox.Group>
+</Form.Item>
             <Form.Item label="Upload Images">
               <ImageUploader fileList={imageFiles} setFileList={setImageFiles} />
             </Form.Item>
@@ -425,130 +455,5 @@ function RegistrationForm() {
   );
 }
 
-//  return (
-//     <>
-//       <div className="login-box">
-//         <Form layout="vertical" method="post">
-//           <Form.Item
-//             name="firstName"
-//             label="First Name"
-//             rules={[{ required: true, message: "Please enter your name" }]}
-//           >
-//             <Input placeholder="Type your name" />
-//           </Form.Item>
-//           <Form.Item
-//             name="lastName"
-//             label="Last Name"
-//             rules={[{ required: true, message: "Please enter your name" }]}
-//           >
-//             <Input placeholder="Type your name" />
-//           </Form.Item>
-//           <Form.Item
-//             name="parentName"
-//             label="Parent Name"
-//             rules={[{ required: true, message: "Please enter your name" }]}
-//           >
-//             <Input placeholder="Type your name" />
-//           </Form.Item>
-//           <Form.Item
-//             name="address"
-//             label="Address"
-//             rules={[{ required: true, message: "Please enter your name" }]}
-//           >
-//             <Input placeholder="Type your name" />
-//           </Form.Item>
-//           <Form.Item
-//             name="email"
-//             label="Email"
-//             rules={[
-//               { required: true, message: "Please enter your email" },
-//               { type: "email", message: "Invalid email format" },
-//             ]}
-//           >
-//             <Input placeholder="Type your email" />
-//           </Form.Item>
 
-//           <Form.Item
-//             name="password"
-//             label="Password"
-//             rules={[{ required: true, message: "Please enter your password" }]}
-//           >
-//             <Input.Password placeholder="Type your password" />
-//           </Form.Item>
-
-//           <Form.Item
-//             name="confirmPassword"
-//             label="Confirm Password"
-//             rules={[
-//               { required: true, message: "Please confirm your password" },
-//             ]}
-//           >
-//             <Input.Password placeholder="Confirm your password" />
-//           </Form.Item>
-
-//           <Form.Item
-//             name="gender"
-//             label="Gender"
-//             rules={[{ required: true, message: "Please select your gender" }]}
-//           >
-//             <Select placeholder="Pick your gender">
-//               <Option value="male">Male</Option>
-//               <Option value="female">Female</Option>
-//               <Option value="other">other</Option>
-//             </Select>
-//           </Form.Item>
-
-//           <Form.Item
-//             name="dob"
-//             label="Date of Birth"
-//             rules={[
-//               { required: true, message: "Please enter your date of birth" },
-//             ]}
-//           >
-//             <DatePicker
-//               style={{ width: "100%" }}
-//               picker="date"
-//               placeholder="Date of Birth"
-//             />
-//           </Form.Item>
-
-//           <Form.Item>
-//             <Checkbox>Agree to our terms</Checkbox>
-//           </Form.Item>
-
-//           <Form.Item>
-//             <Button type="primary" htmlType="submit">
-//               Register
-//             </Button>
-//           </Form.Item>
-//         </Form>
-//       </div>
-//     </>
-//   );
-
-//   <fieldset>
-//           <h2 className="fs-title">Personal Details</h2>
-//           <h3 className="fs-subtitle">We will never sell your information</h3>
-//           <Form layout="vertical">
-//             <Form.Item name="fname">
-//               <Input placeholder="First Name" />
-//             </Form.Item>
-//             <Form.Item name="lname">
-//               <Input placeholder="Last Name" />
-//             </Form.Item>
-//             <Form.Item name="phone">
-//               <Input placeholder="Phone" />
-//             </Form.Item>
-//             <Form.Item name="address">
-//               <Input.TextArea placeholder="Address" />
-//             </Form.Item>
-//             <Button onClick={handlePrevious}>Previous</Button>
-//             <Button
-//               type="primary"
-//               onClick={() => console.log("Form submitted")} // Add submission logic
-//             >
-//               Submit
-//             </Button>
-//           </Form>
-//         </fieldset>
 export default RegistrationForm;
