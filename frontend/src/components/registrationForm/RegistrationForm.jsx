@@ -26,7 +26,7 @@ function RegistrationForm() {
   window.scrollTo(0, 0);
 }, []);
  const handleNavigateToInventory=()=>{
-  navigate("/")
+  navigate("/inventory")
  }
   const handleNext = () => {
     if (currentStep < 3) {

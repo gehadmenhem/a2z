@@ -11,7 +11,7 @@ import LoginPage from "./pages/LoginPage";
 import Autobody from "./pages/AutobodyPage";
 import RootLayout from "./pages/Root";
 import ErrorPage from "./pages/ErrorPage";
-import MechanicRepairProcess from "./components/mechanic/mechanic";
+import MechanicRepairProcess from "./pages/MechanicPage";
 
 const App = () => {
   const dispatch = useDispatch();

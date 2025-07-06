@@ -71,7 +71,7 @@ function Navbar() {
                 Contact Us
               </NavLink>
             </li>
-              <li className="nav-item">
+              {/* <li className="nav-item">
               <NavLink
                 to="/login"
                 className="nav-links"
@@ -79,7 +79,7 @@ function Navbar() {
               >
                 login
               </NavLink>
-            </li>
+            </li> */}
           </ul>
         </div>
       </nav>

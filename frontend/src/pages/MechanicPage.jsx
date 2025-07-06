@@ -7,7 +7,7 @@ export default function AboutUsPage() {
     <>
      
       <Mechanic />
-      <Footer />
+      <Footer/>
     </>
   );
 }

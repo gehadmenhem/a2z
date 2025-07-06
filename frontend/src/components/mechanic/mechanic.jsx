@@ -12,7 +12,7 @@ const steps = [
     number: 2,
     title: 'Diagnostic Testing',
     description: 'Advanced diagnostic tools are used to scan the vehicle’s systems and identify engine, transmission, or electronic faults.',
-    image: '/images/mechanic-step2.jpg',
+    image: '/images/diagnost.jfif',
   },
   {
     number: 3,
@@ -24,7 +24,7 @@ const steps = [
     number: 4,
     title: 'Mechanical Repairs',
     description: 'The mechanic performs necessary repairs such as replacing worn-out parts, fixing leaks, or resolving engine performance issues.',
-    image: '/images/mechanic-step4.jpg',
+    image: '/images/mechanic.jfif',
   },
   {
     number: 5,
