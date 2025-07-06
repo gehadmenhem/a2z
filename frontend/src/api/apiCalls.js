@@ -1,5 +1,6 @@
 import axios from "axios";
 import config from "../config.js";
+import axiosInstance from '../api/axiosCookies.js';
 const register = async (data) => {
   try {
     const apiUrl = config.apiUrl;
@@ -83,7 +84,53 @@ const sendEmail = async (emailData) => {
   }
 };
 
+const userLogin = async (userData) => {
+  try {
+    const apiUrl = config.apiUrl;
+    const message = await axiosInstance.post(`${apiUrl}/auth/loginuser`, { email_address:userData?.email,password:userData?.password });
+    if (message) {
+      return message 
+    }
+    else {
+       throw new Error('something went wrong while login');
+
+    }
+    
+  } catch (error) {
+    
+    const message =error.response.data.message||
+      error.response.data.error || error.message || "user login failed";
+    console.error("user login failed:", message);
+    throw new Error(message);
+  }
+};
+
+
+const checkifValidCookies = async (userData) => {
+  try {
+    const apiUrl = config.apiUrl;
+    const message = await axiosInstance.get(`${apiUrl}/auth/me`);
+    if (message) {
+      return message 
+    }
+    else {
+       throw new Error('something went wrong while login');
+
+    }
+    
+  } catch (error) {
+    
+    const message =error.response.data.message||
+      error.response.data.error || error.message || "user login failed";
+    console.error("user login failed:", message);
+    throw new Error(message);
+  }
+};
 
 
 
-export default { register,getAllinventory,getinventoryImages,sendEmail };
+
+
+
+
+export default { register,getAllinventory,getinventoryImages,sendEmail,userLogin ,checkifValidCookies};

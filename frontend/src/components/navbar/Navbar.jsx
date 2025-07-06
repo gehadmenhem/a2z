@@ -71,6 +71,15 @@ function Navbar() {
                 Contact Us
               </NavLink>
             </li>
+              <li className="nav-item">
+              <NavLink
+                to="/login"
+                className="nav-links"
+                onClick={closeMobileMenu}
+              >
+                login
+              </NavLink>
+            </li>
           </ul>
         </div>
       </nav>

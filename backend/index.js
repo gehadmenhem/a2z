@@ -6,7 +6,9 @@ const {
 } = require("./config");
 const bodyParser = require("body-parser");
 const app = express();
+const cookieParser = require('cookie-parser');
 const webServiceRouter = require("./routes/webServices");
+const authRoutes = require("./routes/authServices");
 app.use(bodyParser.json({ limit: "50mb", extended: true }));
 app.use(bodyParser.urlencoded({ limit: "50mb", extended: true }));
 const corsOptions = {
@@ -15,15 +17,15 @@ const corsOptions = {
     "http://localhost:3000",
     "http://localhost:8080",
   ],
-  credential: true,
-  authenticate: true,
-  authorization: true,
+   credentials: true, // ✅ correct spelling
   optionsSuccessStatus: 200,
 };
 app.use(cors(corsOptions));
 app.use((req, res, next) => {
   next();
 });
+app.use(express.json())
+app.use(cookieParser())
 
 app.set("etag", false);
 
@@ -40,6 +42,7 @@ process.on("SIGINT", (err, origin) => {
   console.log(err);
   process.exit(0);
 });
+app.use("/auth", authRoutes);
 app.use("/", webServiceRouter);
 const httpServer = http.createServer(app);
 function getMemoryUsage() {
@@ -55,10 +58,10 @@ function getMemoryUsage() {
     arrayBuffers: `${toMB(memoryUsage.arrayBuffers)} MB`
   };
 }
-setInterval(() => {
+// setInterval(() => {
   
-  console.log('Memory Usage:', getMemoryUsage());
-}, 2000)
+//   console.log('Memory Usage:', getMemoryUsage());
+// }, 2000)
 
 httpServer.listen(PORT, () => {
   console.log("http server is running on port: ", PORT);
