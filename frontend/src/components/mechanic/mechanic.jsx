@@ -6,7 +6,7 @@ const steps = [
     number: 1,
     title: 'Vehicle Drop-Off & Initial Assessment',
     description: 'The mechanic begins with a discussion about the issues and performs a visual inspection to identify any obvious problems.',
-    image: '/images/mechanic-step1.jpg',
+    image: '/images/initial.jfif',
   },
   {
     number: 2,
@@ -18,7 +18,7 @@ const steps = [
     number: 3,
     title: 'Estimate & Customer Approval',
     description: 'After diagnostics, an estimate is prepared. Repairs begin only after the customer gives approval for the service.',
-    image: '/images/mechanic-step3.jpg',
+    image: '/images/approval.jfif',
   },
   {
     number: 4,
@@ -30,25 +30,25 @@ const steps = [
     number: 5,
     title: 'Fluid Changes & Maintenance',
     description: 'Essential fluids like oil, coolant, brake, and transmission fluids are checked and replaced as needed.',
-    image: '/images/mechanic-step5.jpg',
+    image: '/images/fluide.jfif',
   },
   {
     number: 6,
     title: 'Brake & Suspension Checks',
     description: 'Brakes, shocks, and suspension systems are tested and repaired to ensure the vehicle’s safety and comfort.',
-    image: '/images/mechanic-step6.jpg',
+    image: '/images/brake.jfif',
   },
   {
     number: 7,
     title: 'Final Inspection & Test Drive',
     description: 'A complete systems check is done, followed by a test drive to confirm that all issues have been resolved.',
-    image: '/images/mechanic-step7.jpg',
+    image: '/images/final_inspection.jfif',
   },
   {
     number: 8,
     title: 'Vehicle Pickup',
     description: 'The vehicle is returned clean and ready, with a summary of the services performed and any recommendations for future maintenance.',
-    image: '/images/mechanic-step8.jpg',
+    image: '/images/pickup.jfif',
   },
 ];
 
