@@ -1,13 +1,68 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Carousel, notification, Spin, ConfigProvider, Descriptions } from 'antd';
+import { Modal, Carousel, notification, Spin, ConfigProvider, Descriptions,Form ,Input, Button} from 'antd';
 import api from '../../api/apiCalls';
 import './imageCarouselModal.css';
+import Carfeature from"../features/CarFeatures"
+
 
 export default function ImageCarouselModal({ open, onClose, startIndex = 0, carInfo }) {
+  const { TextArea } = Input;
   const [carImages, setCarImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(startIndex);
+    const [btnLoading, setBtnLoading] = useState(false);
+  const [customerForm] = Form.useForm();
 
+  const handleSendToStore = async () => {
+    try {
+      // Validate customer form fields
+      const customerData = await customerForm.validateFields();
+
+      if (!carInfo?.vin_number) {
+        notification.warning({
+          message: 'Warning',
+          description: 'No car selected.',
+        });
+        return;
+      }
+
+      setBtnLoading(true);
+
+      // Prepare data to send
+      const payload = {
+        vin_number: carInfo.vin_number,
+        make: carInfo?.make,
+        year: carInfo?.year,
+        price:carInfo?.price,
+        trim:carInfo?.trim,
+        ...customerData,
+      };
+
+      // Call your API (replace with your actual endpoint)
+      const response = await api.sendInquiry(payload);
+      if (response) {
+        console.log(response)
+        notification.success({
+          message: 'Success',
+          description: response?.data + "  please check your email" || "email has bee sent successfully please check your email",
+          duration: 3,
+        });
+      }
+      customerForm.resetFields();
+
+    } catch (error) {
+      // validation error or API error
+      notification.error({
+              message: 'Error',
+              description: error.response?.data?.message || error?.message,
+              duration: 5,
+            });
+    } finally {
+      setBtnLoading(false);
+    }
+  };
+
+console.log(carInfo)
   useEffect(() => {
     async function getCarInfo(vin_number) {
       setLoading(true);
@@ -154,10 +209,60 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
       {carInfo?.description || 'No description available.'}
     </Descriptions.Item>
   </Descriptions>
-            </div>
+              </div>
+              
+             {carInfo?.features && carInfo.features.length > 0 && (
+  <>
+    <Carfeature features={carInfo.features} />
+  </>
+)}
           </>
         )}
       </div>
+      <div style={{ padding: '24px', borderTop: '1px solid #f0f0f0' }}>
+              <h3>Send Inquiry / Request</h3>
+              <Form form={customerForm} layout="vertical" name="customerForm">
+                <Form.Item
+                  name="name"
+                  label="Name"
+                  rules={[{ required: true, message: 'Please enter your name' }]}
+                >
+                  <Input placeholder="Your name" />
+                </Form.Item>
+                <Form.Item
+                  name="phone"
+                  label="Phone"
+                  rules={[
+                    { required: true, message: 'Please enter your phone number' },
+                    { pattern: /^\+?[\d\s\-]{7,15}$/, message: 'Please enter a valid phone number' },
+                  ]}
+                >
+                  <Input placeholder="Your phone number" />
+                </Form.Item>
+                <Form.Item
+                  name="email"
+                  label="Email"
+                  rules={[
+                    { required: true, message: 'Please enter your email' },
+                    { type: 'email', message: 'Please enter a valid email address' },
+                  ]}
+                >
+                  <Input placeholder="Your email" />
+                </Form.Item>
+  <Form.Item
+            label="Message"
+            name="message"
+            rules={[{ required: true, message: "Please write your message" }]}
+          >
+            <TextArea rows={5} placeholder="Write your message here..." />
+          </Form.Item>
+                <Form.Item>
+                  <Button type="primary" loading={btnLoading} onClick={handleSendToStore} block>
+                    Send Request
+                  </Button>
+                </Form.Item>
+              </Form>
+            </div>
     </Modal>
   );
 }

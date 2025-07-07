@@ -1,6 +1,5 @@
 const nodemailer = require('nodemailer');
 const {emaiSender} = require ("../config")
-
 async function EmailSender(body,receiver) {
   try {
  const transporter = nodemailer.createTransport({
@@ -15,7 +14,14 @@ const mailOptions = {
   from: emaiSender.senderEmail,
   to: receiver,
   subject: 'a2z email sender',
-  html: body
+  html: body,
+   attachments: [
+    {
+      filename: 'logo.png',
+      path: "./assets/a2zlogo.jfif",  // your local path to the image
+      cid: 'a2zlogo' // same as the cid value used in the img src
+    }
+  ]
 };
 
 transporter.sendMail(mailOptions, (error, info) => {

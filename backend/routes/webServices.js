@@ -149,7 +149,7 @@ let allImages=[]
 
 router.route("/sendEmail").post(async (req, res) => {
   try {
-    console.log(req.body)
+    
     const {name,email,phone,message}=req.body.emailData
     if(!name || !email || !message){
       throw new Error("validation error: name ,email,message are required to contact us")
@@ -162,5 +162,23 @@ router.route("/sendEmail").post(async (req, res) => {
     res.status(500).json({ error: error?.message || error });
   }
 });
+
+router.route("/sendinquiry").post(async (req, res) => {
+  try {
+    console.log(req.body)
+    const {name,email,phone,message,vin_number,make,year,price}=req.body.emailData
+    if(!name || !email || !message ||!vin_number || !make || !year||!price){
+      throw new Error("validation error: name,email,phone,message,vin_number,make,year,price are required to contact us")
+    }
+     const result=await sendEmail(name,email,phone,message,vin_number,make,year,price)
+   console.log(result)
+    res.status(200).json(result);
+  } catch (error) {
+    console.log(error?.message);
+    res.status(500).json({ error: error?.message || error });
+  }
+});
+
+
 
 module.exports = router;

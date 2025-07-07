@@ -128,9 +128,27 @@ const checkifValidCookies = async (userData) => {
 };
 
 
+const sendInquiry = async (emailData) => {
+  try {
+    const apiUrl = config.apiUrl;
+    const message = await axios.post(`${apiUrl}/sendinquiry`, { emailData });
+    if (message) {
+      return message 
+    }
+    else {
+       throw new Error('something went wrong while sending email please check all the required field and try agaian');
+
+    }
+    
+  } catch (error) {
+    const message =
+      error?.response?.data?.error || error.message || "sending email failed failed";
+    console.error("sending email error:", message);
+    throw new Error(message);
+  }
+};
 
 
 
 
-
-export default { register,getAllinventory,getinventoryImages,sendEmail,userLogin ,checkifValidCookies};
+export default { register,getAllinventory,getinventoryImages,sendEmail,userLogin ,checkifValidCookies,sendInquiry};
