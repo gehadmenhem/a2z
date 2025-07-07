@@ -16,6 +16,9 @@ const corsOptions = {
     "http://192.168.1.119:3000",
     "http://localhost:3000",
     "http://localhost:8080",
+    "http://192.168.1.71:3000",
+    "http://192.168.1.65:3000",
+   
   ],
    credentials: true, // ✅ correct spelling
   optionsSuccessStatus: 200,
@@ -64,6 +67,6 @@ function getMemoryUsage() {
 // }, 2000)
 
 httpServer.listen(PORT, () => {
-  console.log("http server is running on port: ", PORT);
-  console.log("http server is running on process: ", process.pid);
+  console.log("HTTP server is running on port: ", PORT);
+  console.log("HTTP server is running on process: ", process.pid);
 });

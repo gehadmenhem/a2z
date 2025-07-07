@@ -41,7 +41,6 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
       // Call your API (replace with your actual endpoint)
       const response = await api.sendInquiry(payload);
       if (response) {
-        console.log(response)
         notification.success({
           message: 'Success',
           description: response?.data + "  please check your email" || "email has bee sent successfully please check your email",
@@ -62,7 +61,7 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
     }
   };
 
-console.log(carInfo)
+
   useEffect(() => {
     async function getCarInfo(vin_number) {
       setLoading(true);
@@ -109,7 +108,7 @@ console.log(carInfo)
       footer={null}
       centered
       className="responsive-modal"
-      bodyStyle={{ padding: 0 }}
+      // bodyStyle={{ padding: 0 }}
     >
       <div className="hidden-scroll">
         {loading ? (

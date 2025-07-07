@@ -47,7 +47,6 @@ const getAllinventory = async () => {
 const getinventoryImages = async (vin_number) => {
   try {
     const apiUrl = config.apiUrl;
-console.log(vin_number)
     const result = await axios.post(`${apiUrl}/inventoryImages`,{vin_number:vin_number});
 
     if (result?.status === 200) {
