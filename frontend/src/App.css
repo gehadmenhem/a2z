@@ -56,7 +56,7 @@
 }
 
 .services {
-  background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-2.jpg");
+  /* background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-2.jpg"); */
 
   background-position: center;
   background-size: cover;
@@ -66,7 +66,7 @@
 }
 
 .products {
-  background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-1.jpg");
+  /* background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-1.jpg"); */
   background-position: center;
   background-size: fill;
   background-repeat: no-repeat;
@@ -75,7 +75,7 @@
 }
 
 .sign-up {
-  background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-8.jpg");
+  /* background-image: url("C:/Users/Racho/OneDrive/Documents/projects/funbus-funbus/frontend/public/images/img-8.jpg"); */
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
