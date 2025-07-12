@@ -57,7 +57,7 @@ export default function AboutUs() {
             and structural restoration with a commitment to quality and detail.
           </p>
         </div>
-        <img src="/images/contact_us_auto.JFIF" alt="Autobody Repair" />
+        <img src="/images/contact_us_auto.jfif" alt="Autobody Repair" />
       </section>
       <div className="divider-gray"></div>
       <section className="about-section" aria-labelledby="mechanic-repair">
