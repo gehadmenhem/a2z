@@ -6,7 +6,7 @@ const steps = [
     number: 1,
     title: 'Initial Inspection & Estimate',
     description: "The process starts with a thorough inspection of the vehicle's damage. An estimate is created and shared with the customer and insurance company.",
-    image: '/images/initial_inspection.PNG',
+    image: '/images/initial_inspection.png',
   },
   {
     number: 2,
