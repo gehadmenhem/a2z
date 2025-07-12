@@ -18,6 +18,7 @@ const corsOptions = {
     "http://localhost:8080",
     "http://192.168.1.71:3000",
     "http://192.168.1.65:3000",
+    "https://a2z-1-j255.onrender.com"
    
   ],
    credentials: true, // ✅ correct spelling
