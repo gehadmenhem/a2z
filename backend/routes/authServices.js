@@ -59,11 +59,11 @@ try {
   // });
 
   res.cookie('token', token, {
-  httpOnly: true,      // More secure
+  httpOnly: false,      // More secure
   secure: true,        // Must be true for HTTPS
   sameSite: 'none',    // Required for cross-site cookie sharing
   maxAge: 86400000,
-  domain: '.onrender.com/' // optional, if using subdomains
+  domain: '.onrender.com' // optional, if using subdomains
 });
 
         res.json({ message: 'Login successful' });
