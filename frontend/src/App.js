@@ -115,7 +115,7 @@ return (
         <Route index element={<Home />} />
         <Route
           path="signup"
-          element={!isAuthenticated ? <RegistrationPage /> : <LoginPage />}
+          element={isAuthenticated ? <RegistrationPage /> : <LoginPage />}
         />
         <Route path="inventory" element={<Inventory />} />
         <Route path="aboutus" element={<AboutUsPage />} />
