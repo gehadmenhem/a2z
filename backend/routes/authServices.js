@@ -51,12 +51,20 @@ try {
 
   const token = jwt.sign({ profile:email_address}, JWT_SECRET, { expiresIn: '1d' });
 
+  // res.cookie('token', token, {
+  //   httpOnly: true,
+  //   secure: true, // true in production
+  //   sameSite: 'lax',
+  //   maxAge: 86400000
+  // });
+
   res.cookie('token', token, {
-    httpOnly: true,
-    secure: true, // true in production
-    sameSite: 'lax',
-    maxAge: 86400000
-  });
+  httpOnly: true,      // More secure
+  secure: true,        // Must be true for HTTPS
+  sameSite: 'none',    // Required for cross-site cookie sharing
+  maxAge: 86400000,
+  domain: '.onrender.com/' // optional, if using subdomains
+});
 
         res.json({ message: 'Login successful' });
     } catch (error) {

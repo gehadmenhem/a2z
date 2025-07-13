@@ -21,7 +21,7 @@ const corsOptions = {
     "https://a2z-1-j255.onrender.com"
    
   ],
-   credentials: true, // ✅ correct spelling
+  credentials: true, // ✅ correct spelling
   optionsSuccessStatus: 200,
 };
 app.use(cors(corsOptions));
