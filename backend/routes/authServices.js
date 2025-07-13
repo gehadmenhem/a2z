@@ -33,46 +33,43 @@ router.post('/registeruser', async (req, res) => {
 
 // Login
 router.post('/loginuser', async (req, res) => {
-try {
-        
-   
+  try {
     const { email_address, password } = req.body;
-   
+
     if (!email_address || !password) {
-        throw new Error("Validation Error:email_address and password are required to login")
+      return res.status(400).json({ message: "Email and password are required" });
     }
 
     const user = await knexInstance('dbo.profile').where({ email_address }).first();
-   
-  if (!user) return res.status(500).json({ message: 'Invalid Email Address' });
 
-  const match = await bcrypt.compare(password, user.password);
-  if (!match) return res.status(400).json({ message: 'Invalid Pasword' });
-
-  const token = jwt.sign({ profile:email_address}, JWT_SECRET, { expiresIn: '1d' });
-//for localhost
-  // res.cookie('token', token, {
-  //   httpOnly: true,
-  //   secure: false, // true in production
-  //   sameSite: 'lax',
-  //   maxAge: 86400000
-  // });
-
-  res.cookie('token', token, {
-  httpOnly: false,      // More secure
-  secure: true,        // Must be true for HTTPS
-  sameSite: 'none',    // Required for cross-site cookie sharing
-  maxAge: 86400000,
-  domain: '.onrender.com' // optional, if using subdomains
-});
-
-        res.json({ message: 'Login successful' });
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({ error: error?.message || error });
-        
+    if (!user) {
+      return res.status(401).json({ message: 'Invalid Email Address' });
     }
+
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) {
+      return res.status(401).json({ message: 'Invalid Password' });
+    }
+
+    const token = jwt.sign({ profile: email_address }, JWT_SECRET, { expiresIn: '1d' });
+
+    // Set cookie properly
+    res.cookie('token', token, {
+      httpOnly: true,              // ✅ More secure - prevents JS access
+      secure: true,                // ✅ Required for HTTPS
+      sameSite: 'None',            // ✅ Required for cross-site cookies
+      maxAge: 86400000             // 1 day
+      // domain: '.onrender.com'   // ❌ Usually unnecessary unless you're using subdomains
+    });
+
+    res.json({ message: 'Login successful' });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  }
 });
+
 
 // // Logout
 // router.post('/logout', (req, res) => {
