@@ -50,10 +50,10 @@ try {
   if (!match) return res.status(400).json({ message: 'Invalid Pasword' });
 
   const token = jwt.sign({ profile:email_address}, JWT_SECRET, { expiresIn: '1d' });
-
+//for localhost
   // res.cookie('token', token, {
   //   httpOnly: true,
-  //   secure: true, // true in production
+  //   secure: false, // true in production
   //   sameSite: 'lax',
   //   maxAge: 86400000
   // });
