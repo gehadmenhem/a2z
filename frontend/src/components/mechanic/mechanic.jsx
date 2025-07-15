@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import './mechanic.css';
 
 const steps = [
@@ -57,35 +58,91 @@ const MechanicRepairProcess = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  const fadeLeft = {
+    hidden: { opacity: 0, x: -50 },
+    visible: { opacity: 1, x: 0 }
+  };
+
+  const fadeRight = {
+    hidden: { opacity: 0, x: 50 },
+    visible: { opacity: 1, x: 0 }
+  };
+
   return (
     <div className="about-container">
-      <h1 className="about-title">Mechanic Repair Process</h1>
-      <div className="divider-red"></div>
-      <div className="divider-gray"></div>
+      {/* Scroll Progress Bar */}
+      <motion.div className="progress-bar" style={{ scaleX }} />
+
+      <motion.h1
+        className="about-title"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        Mechanic Repair Process
+      </motion.h1>
+
+      <motion.div className="divider-red" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.6 }} />
+      <motion.div className="divider-gray" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.6 }} />
 
       {steps.map((step, index) => (
-        <div className="about-section" key={step.number}>
-          {index % 2 === 0 ? (
-            <>
-              <img src={step.image} alt={step.title} />
-              <div>
-                <h2>{step.number}. {step.title}</h2>
-                <p>{step.description}</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div>
-                <h2>{step.number}. {step.title}</h2>
-                <p>{step.description}</p>
-              </div>
-              <img src={step.image} alt={step.title} />
-            </>
-          )}
-        </div>
+        <React.Fragment key={step.number}>
+          <motion.div
+            className="about-section"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ staggerChildren: 0.2 }}
+          >
+            {index % 2 === 0 ? (
+              <>
+                <motion.img
+                  src={step.image}
+                  alt={step.title}
+                  className="animated-image"
+                  variants={fadeLeft}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <motion.div variants={fadeRight}>
+                  <h2>{step.number}. {step.title}</h2>
+                  <p>{step.description}</p>
+                </motion.div>
+              </>
+            ) : (
+              <>
+                <motion.div variants={fadeLeft}>
+                  <h2>{step.number}. {step.title}</h2>
+                  <p>{step.description}</p>
+                </motion.div>
+                <motion.img
+                  src={step.image}
+                  alt={step.title}
+                  className="animated-image"
+                  variants={fadeRight}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.5 }}
+                />
+              </>
+            )}
+          </motion.div>
+
+          <motion.div className="divider-gray" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.6 }} />
+        </React.Fragment>
       ))}
 
-      <div className="about-footer">Reliable repairs. Honest service. Every time.</div>
+      <motion.div
+        className="about-footer"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
+        Reliable repairs. Honest service. Every time.
+      </motion.div>
     </div>
   );
 };

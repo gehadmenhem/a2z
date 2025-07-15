@@ -5,6 +5,11 @@
   color: #2d2d2d;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
 
 .about-title {
   text-align: center;
@@ -66,4 +71,16 @@
   .about-section {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+
+
+.animated-image {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.7s ease;
+}
+
+.animated-image:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }

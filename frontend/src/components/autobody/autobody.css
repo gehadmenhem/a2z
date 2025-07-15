@@ -67,3 +67,25 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* .progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: red;
+  width: 100%;
+  transform-origin: left;
+  z-index: 999;
+} */
+
+.animated-image {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.7s ease;
+}
+
+.animated-image:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
