@@ -178,7 +178,8 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                 </Descriptions.Item>
                  </Descriptions>
               <div className="descriptions-section" style={{ padding: 16 }}>
-              <Descriptions column={2} labelStyle={{ fontWeight: 600 }}>
+              <Descriptions     column={{ xs: 1, sm: 1, md: 2 }} // ✅ Updated for responsiveness
+    labelStyle={{ fontWeight: 600 }}>
                 <Descriptions.Item label="Make">{carInfo?.make || ''}</Descriptions.Item>
                 <Descriptions.Item label="Model">{carInfo?.model || ''}</Descriptions.Item>
                 <Descriptions.Item label="Body Type">{carInfo?.body_type || ''}</Descriptions.Item>
