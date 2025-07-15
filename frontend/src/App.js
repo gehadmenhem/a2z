@@ -13,7 +13,7 @@ import RootLayout from "./pages/Root";
 import TiresAndWheelPage from "./pages/TiresAndWheelPage";
 import ErrorPage from "./pages/ErrorPage";
 import MechanicRepairProcess from "./pages/MechanicPage";
-
+import { Spin } from 'antd';
 // const App = () => {
 //   const dispatch = useDispatch();
 
@@ -104,9 +104,9 @@ export default function App() {
     dispatch(checkAuth());
   }, [dispatch]);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+ if (loading) {
+  return <Spin tip="Loading..." size="large" />;
+}
 
 return (
     <Routes>
