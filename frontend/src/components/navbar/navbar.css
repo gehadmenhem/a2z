@@ -64,14 +64,14 @@
 }
 
 .nav-links:hover {
-  border-bottom: 4px solid #4a7242;
+  border-bottom: 4px solid #9692a8;
   transition: all 0.2s ease-out;
 }
 
 /* Active link style for desktop */
 .nav-links.active {
-  color: #6c7766; 
-  border-bottom: 4px solid #1d4b19;
+  color: #181329; 
+  border-bottom: 4px solid #181329;
   font-weight: 700;
   transition: all 0.3s ease;
 }
@@ -108,7 +108,7 @@
     left: -100%;
     opacity: 1;
     transition: all 0.5s ease;
-    background: #080808;
+    background: #323133;
     margin-right: 0;
     padding: 0;
   }
@@ -139,7 +139,7 @@
 
   /* Active link style for mobile */
   .nav-links.active {
-    background-color: #6c7766; /* red background */
+    background-color: #14121b; /* red background */
     color: #fff !important;
     border-radius: 4px;
   }
