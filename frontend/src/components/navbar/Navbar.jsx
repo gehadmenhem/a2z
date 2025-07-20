@@ -1,7 +1,13 @@
 import React, { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import "./navbar.css";
-
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faPhone,
+  faEnvelope,
+  faMapMarkerAlt
+} from "@fortawesome/free-solid-svg-icons";
+import { faFacebookF } from "@fortawesome/free-brands-svg-icons";
 function Navbar() {
   const [click, setClick] = useState(false);
   const menuClick = () => setClick(!click);
@@ -9,6 +15,26 @@ function Navbar() {
 
   return (
     <>
+     <div className="top-header">
+ <div className="top-header-left" style={{ textAlign: "right" }}>
+  <a
+    href="https://www.facebook.com/yourfacebookpage" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    <FontAwesomeIcon icon={faFacebookF} style={{ marginRight: '8px', cursor: "pointer" }} />
+  </a>
+</div>
+
+
+        <div className="top-header-right">
+          <p>Call: </p>
+         
+          <FontAwesomeIcon icon={faPhone} />  403-272-0100
+  </div>
+</div>
+
       <nav className="navbar">
         <div className="navbar-container">
           <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>

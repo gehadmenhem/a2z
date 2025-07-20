@@ -199,6 +199,48 @@
 }
 
 /* Responsive: on small screens, make the logo smaller */
+
+
+.a2z-logo:hover {
+  opacity: 1;
+}
+
+
+.top-header {
+  background-color: #000;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  font-size: 0.9rem;
+
+  /* use gap and center control */
+  position:relative;
+}
+
+.top-header-left  {
+  margin-right: 0.5rem;
+  font-size: 1.1rem;
+   margin-left: 200px;
+  margin-right: auto;
+}
+
+.top-header-right {
+  background-color: red;
+  padding: 0.4rem 2.5rem;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items: center;
+
+  /* ✅ Shift toward center */
+  margin-left: auto;
+  margin-right: 300px;
+
+  /* ✅ Diagonal edges */
+  clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+}
+
 @media (max-width: 768px) {
    .navbar {
     justify-content: flex-start; /* Move navbar content to left on small screens */
@@ -209,8 +251,36 @@
     height: 50px;
     margin-left: -20px;
   }
+ .top-header-right {
+    margin-right: 20px;
+  }
+ .top-header-left  {
+  margin-right: 0.5rem;
+  font-size: 1.1rem;
+   margin-left: 20px;
+  margin-right: auto;
+}
 }
 
-.a2z-logo:hover {
-  opacity: 1;
+@media (max-width: 562px) {
+   .navbar {
+    justify-content: flex-start; /* Move navbar content to left on small screens */
+    padding-left: 10px; /* Optional: some left padding */
+  }
+  .a2z-logo {
+    width: 180px;
+    height: 50px;
+    margin-left: -20px;
+  }
+ .top-header-right {
+    margin-right: 10px;
+  }
+  .top-header-left  {
+  margin-right: 0.5rem;
+  font-size: 1.1rem;
+   margin-left: 20px;
+  margin-right: auto;
 }
+}
+
+
