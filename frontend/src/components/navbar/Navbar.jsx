@@ -14,7 +14,7 @@ function Navbar() {
           <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
           
           <img
-  src="images/a2zlogo.jfif"
+  src="images/thumbnail_a2zautophoto.jpg"
   alt="A2Z Logo"
   className="a2z-logo"
 />

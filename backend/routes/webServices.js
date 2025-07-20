@@ -61,8 +61,7 @@ router.route("/").get((req, res) => {
 
 router.route("/register").post(upload.array("files", 10), async (req, res) => {
   try {
-    console.log("Body:", req.body); // text fields
-    console.log("Files:", req.files); // image files
+  
     const {
       make,
       mileage,
@@ -88,7 +87,8 @@ router.route("/register").post(upload.array("files", 10), async (req, res) => {
         "validation error: all fields are required"
       );
     }
-    const carData=req?.body
+    const carData = req?.body
+    console.log(carData)
     if(!req.files || req.files.length===0 ){
       throw new Error("image is empty")
     }

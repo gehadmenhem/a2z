@@ -142,6 +142,24 @@
   font-weight: 200;
   color: #151a1f;
 }
+
+.price-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #e5e7eb;
+  border: 1px solid #df0606;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.price-label {
+ 
+  color: #6b7280; /* Tailwind's gray-500 */
+
+}
+
 .old-price {
   text-decoration: line-through;
   color: #a70505;
@@ -152,4 +170,30 @@
 .new-price {
   color: #022c04; /* red or sale color */
   font-weight: bold;
+}
+
+
+.car-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(to right, #f00303, #0f0000);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(238, 3, 3, 0.2);
+}
+
+.car-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.car-title .make {
+  color: #fff; /* sky-400 */
+}
+
+.car-title .model {
+  color: #fff; /* emerald-400 */
 }

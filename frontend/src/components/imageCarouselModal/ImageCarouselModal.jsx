@@ -131,7 +131,13 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                 },
               }}
             >
-              <div style={{ position: 'relative' }}>
+                <div style={{ position: 'relative' }}>
+                  <div className="car-header">
+  <h1 className="car-title">
+    {carInfo?.year} <span className="make">{carInfo?.make}</span> <span className="model">{carInfo?.model}</span>
+  </h1>
+</div>
+
                 <Carousel
                   initialSlide={startIndex}
                   afterChange={index => setCurrentSlide(index)}
@@ -156,31 +162,31 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                    <Descriptions
     column={1}
   
-  >
-           <Descriptions.Item  label="Price">
+              >
+            
+  <Descriptions.Item style={{ padding: 16 }} >
   <h5 className="card__model" style={{ margin: 0 }}>
+                    <div className="price-box">
+                      <div className="price-label">Price:</div>
     {carInfo?.new_price ? (
       <>
-        <span className="old-price" >
-          {carInfo?.price} CAD
-        </span>
-        <span className="new-price" >
-          {carInfo?.new_price} CAD
-        </span>
+        <span className="old-price">{carInfo?.price} CAD</span>
+        <span className="new-price">{carInfo?.new_price} CAD</span>
       </>
     ) : (
-      <span className="new-price" >
-        {carInfo?.price} CAD
-      </span>
+      <span className="new-price">{carInfo?.price} CAD</span>
     )}
-                  </h5>
+  </div>
+</h5>
+
                  
                 </Descriptions.Item>
+
                  </Descriptions>
               <div className="descriptions-section" style={{ padding: 16 }}>
               <Descriptions     column={{ xs: 1, sm: 1, md: 2 }} // ✅ Updated for responsiveness
     labelStyle={{ fontWeight: 600 }}>
-                <Descriptions.Item label="Make">{carInfo?.make || ''}</Descriptions.Item>
+                  <Descriptions.Item label="Make">{carInfo?.make || ''}</Descriptions.Item>
                 <Descriptions.Item label="Model">{carInfo?.model || ''}</Descriptions.Item>
                 <Descriptions.Item label="Body Type">{carInfo?.body_type || ''}</Descriptions.Item>
                 <Descriptions.Item label="Trim">{carInfo?.trim || ''}</Descriptions.Item>
@@ -197,7 +203,18 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                 <Descriptions.Item label="Interior Color">{carInfo?.interior_color || ''}</Descriptions.Item>
                 <Descriptions.Item label="Stock Number">{carInfo?.stock_number || ''}</Descriptions.Item>
                 </Descriptions>
-                
+                {carInfo?.carfax && (
+  <div style={{ marginBottom: "1rem" }}>
+    <a href={carInfo.carfax} target="_blank" rel="noopener noreferrer">
+      <img
+        src="/images/carfax.png" // Make sure this file exists in your public folder
+        alt="View Carfax"
+        style={{ height: "40px", cursor: "pointer" }}
+      />
+    </a>
+    
+  </div>
+)}
                   <Descriptions
     column={1}
     title="Description"

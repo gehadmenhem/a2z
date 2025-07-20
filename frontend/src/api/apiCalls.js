@@ -4,7 +4,7 @@ import axiosInstance from '../api/axiosCookies.js';
 const register = async (data) => {
   try {
     const apiUrl = config.apiUrl;
-
+ 
     const result = await axios.post(`${apiUrl}/register`, data, {
       headers: {
         "Content-Type": "multipart/form-data",

@@ -99,70 +99,85 @@ function RegistrationForm() {
     }
   };
 
-  const handleSubmit=async()=>{
-    setLoading(true)
-    const featuresValues = await carimagesadditionalinfo.validateFields();
- 
-    const formDataPictures = new FormData();
- 
-    if (formData?.year) {
-  formData.year = dayjs(formData.year).format("YYYY");
-}
-    Object.entries(formData).forEach(([key, val]) => {
-    
-         if (val !== undefined && val !== null && val !== '') {
-    formDataPictures.append(key, val);
-  }
-      });
-       imageFiles.forEach((file) => {
-        formDataPictures.append("files", file.originFileObj);
-      });
-     
-    try {
-        if (featuresValues.features && Array.isArray(featuresValues.features)) {
-  const featuresArray = featuresValues.features;
-const pgArrayString = `{${featuresArray.map(f => `"${f}"`).join(",")}}`;
-formDataPictures.append("features", pgArrayString);
+  const handleSubmit = async () => {
+  // setLoading(true)
 
-}
-     const registerResult=await api.register(formDataPictures)
-   if(registerResult){
-     notification.success({
-  message: 'Success',
-  description:  registerResult,
-  duration: 5,
+  try {
+    // 1. Validate fields from the additional info form
+    const featuresValues = await carimagesadditionalinfo.validateFields();
+console.log(featuresValues)
+    // 2. Create FormData object
+    const formDataPictures = new FormData();
+
+    // 3. Format year if present
+    if (formData?.year) {
+      formData.year = dayjs(formData.year).format("YYYY");
+    }
+
+    // 4. Append non-empty basic formData fields
+    Object.entries(formData).forEach(([key, val]) => {
+      if (val !== undefined && val !== null && val !== '') {
+        formDataPictures.append(key, val);
+      }
+    });
+
+    // 5. Append image files
+    imageFiles.forEach((file) => {
+      formDataPictures.append("files", file.originFileObj);
+    });
+
+    // 6. Append features (as PostgreSQL array string)
+    if (featuresValues.features && Array.isArray(featuresValues.features)) {
+      const featuresArray = featuresValues.features;
+      const pgArrayString = `{${featuresArray.map(f => `"${f}"`).join(",")}}`;
+      formDataPictures.append("features", pgArrayString);
+    }
+
+    // ✅ 7. Append carfax
+    if (featuresValues?.carfax) {
+      formDataPictures.append("carfax", featuresValues.carfax);
+    }
+
+    // Debug output
+    console.log("CARFAX:", formDataPictures.get("carfax"));
+    console.log("FEATURES:", formDataPictures.getAll("features"));
+
+    // 8. Submit to API
+    const registerResult = await api.register(formDataPictures);
+
+    if (registerResult) {
+      notification.success({
+        message: 'Success',
+        description: registerResult,
+        duration: 5,
       });
-        setLoading(false)
-     setformData({})// Move to the previous step
+
+      setLoading(false);
+      setformData({});
       caroverview.resetFields();
       carperformance.resetFields();
       carinfo.resetFields();
       carimagesadditionalinfo.resetFields();
-        setImageFiles([])
-      setCurrentStep(currentStep+1)
-    
-    
-   }
-   else{
-    notification.error({
-  message: 'Error',
-  description:  "unknown error check with the administrator",
-  duration: 5, // display for 5 seconds
-});
-   }
-     
-    } catch (error) {
-       setLoading(false)
-      console.log(error?.message)
-  notification.error({
-  message: 'Error',
-  description:  error?.message || "unknown error check with the administrator",
-  duration: 5, // display for 5 seconds
-});
-    
+      setImageFiles([]);
+      setCurrentStep(currentStep + 1);
+    } else {
+      notification.error({
+        message: 'Error',
+        description: "Unknown error. Check with the administrator.",
+        duration: 5,
+      });
     }
-  
+  } catch (error) {
+    setLoading(false);
+    console.log(error?.message);
+    notification.error({
+      message: 'Error',
+      description: error?.message || "Unknown error. Check with the administrator.",
+      duration: 5,
+    });
   }
+};
+
 
   const handlePrevious = () => {
     if (currentStep > 0) {
@@ -418,7 +433,7 @@ formDataPictures.append("features", pgArrayString);
           <h2 className="fs-title">Additional Info</h2>
    <h3 className="fs-subtitle">Car Features</h3>
           <Form layout="vertical" form={carimagesadditionalinfo} onFinish={handleSubmit}>
-           <Form.Item name="features" label="Car Features">
+  <Form.Item name="features" label="Car Features">
   <Checkbox.Group>
     <div className="feature-grid">
       {carFeatures.map((feature) => (
@@ -427,8 +442,20 @@ formDataPictures.append("features", pgArrayString);
         </Checkbox>
       ))}
     </div>
-  </Checkbox.Group>
-</Form.Item>
+      </Checkbox.Group>
+    </Form.Item>
+    <Form.Item name="carfax"  rules={[
+                {
+                  required: true,
+                  message: "Please enter your Car car fax",
+                },
+              ]}>
+        <Input
+          placeholder="car fax url"
+          value={formData?.carfax || ""}
+        />
+    </Form.Item>
+
             <Form.Item label="Upload Images">
               <ImageUploader fileList={imageFiles} setFileList={setImageFiles} />
             </Form.Item>
