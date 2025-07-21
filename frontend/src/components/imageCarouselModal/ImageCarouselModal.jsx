@@ -203,18 +203,19 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                 <Descriptions.Item label="Interior Color">{carInfo?.interior_color || ''}</Descriptions.Item>
                 <Descriptions.Item label="Stock Number">{carInfo?.stock_number || ''}</Descriptions.Item>
                 </Descriptions>
-                {carInfo?.carfax && (
+              {carInfo?.carfax && (
   <div style={{ marginBottom: "1rem" }}>
     <a href={carInfo.carfax} target="_blank" rel="noopener noreferrer">
       <img
-        src="/images/carfax.png" // Make sure this file exists in your public folder
+        src="/images/carfax.png"
         alt="View Carfax"
-        style={{ height: "40px", cursor: "pointer" }}
+        className="carfax-image"
+        style={{ cursor: "pointer" }}
       />
     </a>
-    
   </div>
 )}
+
                   <Descriptions
     column={1}
     title="Description"
