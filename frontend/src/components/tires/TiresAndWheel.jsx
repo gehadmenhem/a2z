@@ -1,63 +1,50 @@
-import React, { useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import './tiresandwheel.css';
+import React, { useEffect } from "react";
+import { motion } from "framer-motion";
+import "./tiresandwheel.css";
 
 const steps = [
   {
     number: 1,
-    title: 'Arrival & Initial Inspection',
-    description: 'The technician greets the customer and begins with a visual inspection of all four tires, carefully checking for signs of wear, cracks, bulges, or uneven tread patterns that may indicate alignment or suspension issues...',
-    image: '/images/allseasontires.png',
+    title: "Tire Replacement or Rotation",
+    description:
+      "The technician greets the customer and begins with a visual inspection of all four tires, carefully checking for signs of wear, cracks, bulges, or uneven tread patterns that may indicate alignment or suspension issues.The car is safely lifted using a hydraulic lift, and the wheels are removed to assess tire and rim condition. Tires are either replaced or rotated based on wear patterns.",
+    image: "/images/changetire.jpg",
   },
+
   {
     number: 2,
-    title: 'Tire Replacement or Rotation',
-    description: 'The car is safely lifted using a hydraulic lift, and the wheels are removed to assess tire and rim condition...',
-    image: '/images/rotation.png',
+    title: "Tire Pressure Check",
+    description:
+      "Each wheel is mounted on a computerized balancing machine to ensure it spins evenly at high speeds. Tire pressure is adjusted to meet manufacturer specs.",
+    image: "/images/tirepressure.jpg",
   },
   {
     number: 3,
-    title: 'Tire Pressure Check',
-    description: 'Each wheel is mounted on a computerized balancing machine to ensure it spins evenly at high speeds...',
-    image: '/images/pressure.png',
+    title: "Wheel Alignment Adjustment",
+    description:
+      "Using a sophisticated computerized alignment system, technicians evaluate the current positioning of each wheel in relation to the vehicle’s intended geometry. The system identifies any deviations from the manufacturer’s original specifications, allowing for accurate and finely tuned adjustments that restore proper alignment, improve driving stability, and reduce uneven tire wear",
+    image: "/images/wheelalignment.jpg",
   },
-  {
-    number: 4,
-    title: 'Wheel Alignment Adjustment',
-    description: 'A computerized alignment system is used to compare the vehicle’s current wheel angles to the manufacturer’s specifications...',
-    image: '/images/wheelalignment.png',
-  },
-  {
-    number: 5,
-    title: 'Test Drive & Customer Handoff',
-    description: 'A brief but thorough test drive is performed to ensure the vehicle handles smoothly and that there are no vibrations...',
-    image: '/images/testdrivetires.png',
-  },
+ 
 ];
 
-const TireAlignmentProcess = () => {
+const fadeLeft = {
+  hidden: { opacity: 0, x: -50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const fadeRight = {
+  hidden: { opacity: 0, x: 50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+export default function TireAlignmentProcess() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
-  const fadeLeft = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0 }
-  };
-
-  const fadeRight = {
-    hidden: { opacity: 0, x: 50 },
-    visible: { opacity: 1, x: 0 }
-  };
-
   return (
-    <div className="about-container">
-      {/* Scroll Progress Bar */}
-      <motion.div className="progress-bar" style={{ scaleX }} />
-
+    <>
       <motion.h1
         className="about-title"
         initial={{ opacity: 0, y: -20 }}
@@ -67,81 +54,71 @@ const TireAlignmentProcess = () => {
         Tire Change & Wheel Alignment Process
       </motion.h1>
 
-      <motion.div
-        className="divider-red"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        transition={{ duration: 0.6 }}
-      />
-      <motion.div
-        className="divider-gray"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        transition={{ duration: 0.6 }}
-      />
-
       {steps.map((step, index) => (
-        <React.Fragment key={step.number}>
+        <motion.section
+          key={step.number}
+          className="about-hero"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ staggerChildren: 0.3 }}
+          style={{
+            backgroundColor: index % 2 === 0 ? "#222" : "#333",
+            position: "relative",
+            padding: "2rem 1rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-around",
+            gap: "2rem",
+            color: "#fff",
+          }}
+        >
+          {index === 0 && (
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                backgroundImage: 'url("/images/aboutusback.png")',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                opacity: 0.15,
+                zIndex: 0,
+              }}
+            />
+          )}
+
           <motion.div
-            className="about-section"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ staggerChildren: 0.2 }}
+            className="about-text"
+            variants={index % 2 === 0 ? fadeLeft : fadeRight}
+            transition={{ duration: 0.6 }}
+            style={{ maxWidth: "45%", zIndex: 1 }}
           >
-            {index % 2 === 0 ? (
-              <>
-                <motion.img
-                  src={step.image}
-                  alt={step.title}
-                  className="animated-image"
-                  variants={fadeLeft}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <motion.div variants={fadeRight}>
-                  <h2>{step.number}. {step.title}</h2>
-                  <p>{step.description}</p>
-                </motion.div>
-              </>
-            ) : (
-              <>
-                <motion.div variants={fadeLeft}>
-                  <h2>{step.number}. {step.title}</h2>
-                  <p>{step.description}</p>
-                </motion.div>
-                <motion.img
-                  src={step.image}
-                  alt={step.title}
-                  className="animated-image"
-                  variants={fadeRight}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.5 }}
-                />
-              </>
-            )}
+            <h2>{step.title}</h2>
+            <p>{step.description}</p>
           </motion.div>
 
-          <motion.div
-            className="divider-gray"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 0.6 }}
+          <motion.img
+            src={step.image}
+            alt={step.title}
+            className="about-image"
+            variants={index % 2 === 0 ? fadeRight : fadeLeft}
+            transition={{ duration: 0.5 }}
+            // style={{
+            //   maxWidth: "45%",
+            //   borderRadius: "8px",
+            //   boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
+            //   zIndex: 1,
+            // }}
+          
           />
-        </React.Fragment>
+        </motion.section>
       ))}
 
-      <motion.div
-        className="about-footer"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        Precision alignment. Confident driving. Every time.
-      </motion.div>
-    </div>
+   
+    </>
   );
-};
-
-export default TireAlignmentProcess;
+}

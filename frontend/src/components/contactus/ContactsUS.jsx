@@ -126,7 +126,7 @@ const onFinish = () => {
           <div className="info-item">
             <FontAwesomeIcon icon={faEnvelope} />
             <p>
-              <strong>Email:</strong> info@a2zautobody.com
+              <strong>Email:</strong> a2zautocalgary@gmail.com
             </p>
           </div>
           <div className="info-item">

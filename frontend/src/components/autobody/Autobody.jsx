@@ -9,7 +9,7 @@ const steps = [
     title: "Disassembly",
     description:
       "Damaged parts are removed to inspect for hidden issues. Additional damage is documented and the estimate may be updated.The vehicle is mounted on a frame machine to restore structural integrity using laser measuring systems for accuracy.",
-    image: "/images/disassembly.jfif",
+    image: "/images/autobo1.jpg",
   },
 
   {
@@ -17,7 +17,7 @@ const steps = [
     title: "Body Repair",
     description:
       "Dents are pulled, panels are replaced, and parts are repaired or aligned. Filler may be used for smoothness.Sanding, priming, and masking are done to prepare the surface. A clean environment is essential to prevent dust in the paint.",
-    image: "/images/body_repair.jfif",
+    image: "/images/framerepair.jpg",
   },
  
   {
@@ -25,7 +25,7 @@ const steps = [
     title: "Painting",
     description:
       "Using a spray booth, the vehicle is painted and clear-coated. This restores the original color and finish.All repaired or replaced parts are reinstalled. Electrical systems and sensors are tested for functionality.",
-    image: "/images/painting.jfif",
+    image: "/images/paint.jpg",
   },
  
 ];
@@ -56,7 +56,7 @@ export default function RepairProcess() {
         Auto Body Repair Process
       </motion.h1>
 
- 
+    
 
       {steps.map((step, index) => (
         <motion.section
@@ -70,21 +70,23 @@ export default function RepairProcess() {
             backgroundColor: index % 2 === 0 ? "#333" : "#444",
           }}
         >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundImage: 'url("/images/aboutusback.png")',
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            opacity: 0.8,
-            zIndex: -1,
-          }}
-        />
+       {index === 0 && (
+  <div
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundImage: 'url("/images/aboutusback.png")',
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+      opacity: 0.8,
+    }}
+  />
+)}
+      
 
           <motion.div
             className="about-text"

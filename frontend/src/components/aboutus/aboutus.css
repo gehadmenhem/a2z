@@ -12,11 +12,12 @@
   justify-content: center;
   height: auto; /* let it grow with content */
 }
-.about-title{
- background-color: black;
- font-weight: 200;
- color: #fff;
- font-family:Verdana, Geneva, Tahoma, sans-serif
+.about-title {
+  background-color: silver;
+  font-weight: 200;
+  color: #fff;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  padding: 2rem 1rem; /* top/bottom and left/right padding */
 }
 
 .about-text {

@@ -18,7 +18,7 @@ function Navbar() {
      <div className="top-header">
  <div className="top-header-left" style={{ textAlign: "right" }}>
   <a
-    href="https://www.facebook.com/yourfacebookpage" 
+    href="https://www.facebook.com/p/A2Z-AUTO-Repair-100063622234813/" 
     target="_blank" 
     rel="noopener noreferrer"
     style={{ color: "inherit", textDecoration: "none" }}
@@ -29,9 +29,10 @@ function Navbar() {
 
 
         <div className="top-header-right">
-          <p>Call Us: </p>
+           <FontAwesomeIcon icon={faPhone} />
+          <p>Call Us :  (403) 400-1224</p>
          
-          <FontAwesomeIcon icon={faPhone} />  403-272-0100
+           
   </div>
 </div>
 
