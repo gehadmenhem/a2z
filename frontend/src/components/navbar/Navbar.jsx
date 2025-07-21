@@ -29,7 +29,7 @@ function Navbar() {
 
 
         <div className="top-header-right">
-          <p>Call: </p>
+          <p>Call Us: </p>
          
           <FontAwesomeIcon icon={faPhone} />  403-272-0100
   </div>
@@ -50,7 +50,7 @@ function Navbar() {
           <div className="menu-icon" onClick={menuClick}>
             <i
               className={click ? "pi pi-times" : "pi pi-bars"}
-              style={{ color: "white" }}
+              style={{ color: "black" }}
             ></i>
           </div>
 
