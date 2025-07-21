@@ -1,11 +1,11 @@
 .footer-container {
   background: linear-gradient(90deg, rgb(248, 41, 41) 0%, rgb(226, 5, 5) 100%);
-  padding: 4rem 0 2rem 0;
+  padding: 0; /* Remove padding to let cta fill entire area */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  
+  min-height: 200px; /* Optional: set minimum height for footer */
 }
 
 .footer-subscription {
@@ -48,9 +48,82 @@
   text-align: center;
 }
 
+.footer-cta {
+  background-color: #0d0d0d;
+  width: 100%; /* full width */
+  display: flex;             /* <-- ADD THIS */
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-cta-section {
+  background-color: #0d0d0d;
+  color: white;
+  border-radius: 3rem;
+  padding: 2rem 3rem;
+  margin: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  max-width: 1100px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.footer-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.cta-text h3 {
+  color: red;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cta-text p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+.footer-cta-right .cta-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.footer-cta-right .cta-button:hover {
+  background-color: #cc0000;
+}
+
 /* Responsive adjustments */
-@media screen and (max-width: 820px) {
-  .footer-subscription {
-    padding: 0 1rem;
+@media (max-width: 768px) {
+  .footer-cta-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .footer-cta-left {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-cta-right {
+    margin-top: 1rem;
   }
 }
