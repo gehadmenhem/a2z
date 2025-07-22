@@ -3,22 +3,22 @@ import { Link } from "react-router-dom";
 
 function CardItem(props) {
   return (
-    <>
-      <li className="cards__item">
-        <Link className="cards__item__link" to={props.path}>
-          <figure className="cards__item__pic-wrap" data-category={props.label}>
-            <img
-              className="cards__item__img"
-              alt="Travel Image"
-              src={props.src}
-            />
-          </figure>
-          <div className="cards__item__info">
-            <h5 className="cards__item__text">{props.text}</h5>
-          </div>
-        </Link>
-      </li>
-    </>
+    <li className="cards__item">
+      <Link className="cards__item__link" to={props.path}>
+        <div className="cards__icon-wrap">
+          <img
+            className="cards__icon"
+            src={props.src}
+            alt={props.label}
+          />
+        </div>
+        <div className="cards__item__info">
+          <h3 className="cards__item__label">{props.label}</h3>
+          <p className="cards__item__text">{props.text}</p>
+          <button className="cards__read-more">READ MORE</button>
+        </div>
+      </Link>
+    </li>
   );
 }
 
