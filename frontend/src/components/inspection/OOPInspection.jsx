@@ -8,21 +8,21 @@ const steps = [
     title: "Salvage Vehicle Assessment",
     description:
       "The vehicle is inspected for structural integrity and previous damage repairs. Key components such as the frame, suspension, and airbags are checked to ensure they meet safety standards before starting the inspection process.",
-    image: "/images/salvage1.jpg",
+    image: "/images/inspection2.jpg",
   },
   {
     number: 2,
     title: "OOP (Out-of-Province) Inspection",
     description:
       "A certified technician inspects the vehicle according to provincial regulations. This includes lights, brakes, tires, emissions equipment, VIN verification, and any modifications that may affect safety compliance.",
-    image: "/images/inspection1.webp",
+    image: "/images/inspection3.jfif",
   },
   {
     number: 3,
     title: "Certification & Registration",
     description:
       "Once the vehicle passes inspection, the results are submitted to the licensing authority. The vehicle becomes eligible for registration and road use in the province. Any failed items must be repaired and re-inspected.",
-    image: "/images/inspection2.jpg",
+    image: "/images/inspection1.webp",
   },
 ];
 
