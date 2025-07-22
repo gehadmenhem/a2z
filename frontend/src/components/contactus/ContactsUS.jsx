@@ -120,7 +120,7 @@ const onFinish = () => {
           <div className="info-item">
             <FontAwesomeIcon icon={faPhone} />
             <p>
-              <strong>Phone:</strong> (403) 400-1224
+              <strong>Phone:</strong>(403)400-1224
             </p>
           </div>
           <div className="info-item">

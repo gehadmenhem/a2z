@@ -30,7 +30,7 @@ function Navbar() {
 
         <div className="top-header-right">
            <FontAwesomeIcon icon={faPhone} />
-          <p>Call Us :  (403) 400-1224</p>
+          <p>CallUs : (403)400-1224</p>
          
            
   </div>
