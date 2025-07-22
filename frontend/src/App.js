@@ -9,10 +9,12 @@ import ContactUsPage from "./pages/Contactuspage";
 import RegistrationPage from "./pages/RegistrationPage";
 import LoginPage from "./pages/LoginPage";
 import Autobody from "./pages/AutobodyPage";
+import OOPInspection from "./pages/OOPInspectionPage";
 import RootLayout from "./pages/Root";
 import TiresAndWheelPage from "./pages/TiresAndWheelPage";
 import ErrorPage from "./pages/ErrorPage";
 import MechanicRepairProcess from "./pages/MechanicPage";
+import Detailing from "./pages/DetailingPage";
 import { Spin } from 'antd';
 // const App = () => {
 //   const dispatch = useDispatch();
@@ -121,6 +123,8 @@ return (
         <Route path="aboutus" element={<AboutUsPage />} />
         <Route path="contactus" element={<ContactUsPage />} />
         <Route path="autobody" element={<Autobody />} />
+        <Route path="inspection" element={<OOPInspection />} />
+        <Route path="detailing" element={<Detailing />} />
         <Route path="mechanic" element={<MechanicRepairProcess />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="tires" element={<TiresAndWheelPage />} />

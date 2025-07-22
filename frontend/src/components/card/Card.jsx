@@ -36,6 +36,18 @@ function Cards() {
               label="Tires and wheel Alignment"
               path="/tires"
             />
+             <CardItem
+              src="images/detailinglogo.png"
+              text="Auto detailing is a meticulous cleaning, restoration, and protection process that enhances your vehicle’s appearance inside and out"
+              label="Auto Detailing Proces"
+              path="/detailing"
+            />
+               <CardItem
+              src="images/inspectionlogo.png"
+              text="Salvage and Out-of-Province (OOP) inspections are mandatory safety assessments required to register vehicles that were previously written off or brought in from another province, ensuring they meet Alberta’s roadworthiness standards."
+              label="Auto Detailing Proces"
+              path="/inspection"
+            />
           
           </ul>
         </div>
