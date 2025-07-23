@@ -144,7 +144,7 @@
 
   /* Active link style for mobile */
   .nav-links.active {
-    background-color: #14121b; /* red background */
+    background-color: black; /* red background */
     color: #fff !important;
     border-radius: 4px;
   }
