@@ -163,3 +163,46 @@
   transform: scale(1.2);
 }
 
+@media (max-width: 365px) {
+  .footer-cta-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem; /* reduced padding */
+    border-radius: 1rem; /* smaller rounded corners */
+  }
+
+  .footer-cta-left {
+    flex-direction: column;
+    gap: 0.7rem; /* slightly less spacing */
+  }
+
+  .cta-text h3 {
+    font-size: 0.95rem; /* smaller headline */
+  }
+
+  .cta-text p {
+    font-size: 0.75rem; /* smaller paragraph */
+  }
+
+  .footer-cta-right .cta-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 0.6rem;
+  }
+
+  .footer-container {
+    min-height: 160px; /* shrink min height */
+  }
+
+  .social-footer-content {
+    padding: 0.5rem 1rem;
+  }
+
+  .social-icon-link {
+    font-size: 18px; /* slightly smaller icons */
+  }
+
+  .website-rights {
+    font-size: 0.75rem;
+  }
+}
