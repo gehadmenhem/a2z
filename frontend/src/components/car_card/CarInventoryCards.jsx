@@ -74,7 +74,7 @@ function InventoryImages() {
 
   return (
     <div >
-      <h1>Check Out Our Inventory!</h1>
+     <h1 style={{ textAlign: "center" }}>Check Out Our Inventory!</h1>
 
       {/* === Filters & Sort === */}
       <div style={{  display: "flex", 

@@ -28,12 +28,10 @@ function Navbar() {
 </div>
 
 
-        <div className="top-header-right">
-           <FontAwesomeIcon icon={faPhone} />
-          <p>CallUs : (403)400-1224</p>
-         
-           
-  </div>
+    <div className="top-header-right">
+  <FontAwesomeIcon icon={faPhone} style={{ marginRight: '8px' }} />
+  <p>Call Us : (403)400-1224</p>
+</div>
 </div>
 
       <nav className="navbar">
