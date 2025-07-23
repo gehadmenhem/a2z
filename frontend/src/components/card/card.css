@@ -84,7 +84,7 @@
 }
 
 .cards__item__info {
-  margin-top: 40px;
+  margin-top: 5px;
   text-align: left;
 }
 
@@ -92,8 +92,13 @@
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 12px;
-  color: #111;
+  /* margin-top: -30px; <-- moves it up */
+  color: #fff;
+  /* background: linear-gradient(135deg, #f0e5e5, #9c9b9b); */
+  padding: 8px 12px;
+  border-radius: 8px;
   transition: color 0.3s ease;
+  display: inline-block;
 }
 
 .cards__item__text {

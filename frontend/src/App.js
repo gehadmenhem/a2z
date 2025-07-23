@@ -14,6 +14,7 @@ import RootLayout from "./pages/Root";
 import TiresAndWheelPage from "./pages/TiresAndWheelPage";
 import ErrorPage from "./pages/ErrorPage";
 import MechanicRepairProcess from "./pages/MechanicPage";
+import RemoteStarter from "./pages/RemoteStarterPage";
 import Detailing from "./pages/DetailingPage";
 import { Spin } from 'antd';
 // const App = () => {
@@ -125,6 +126,7 @@ return (
         <Route path="autobody" element={<Autobody />} />
         <Route path="inspection" element={<OOPInspection />} />
         <Route path="detailing" element={<Detailing />} />
+        <Route path="remotestarter" element={<RemoteStarter />} />
         <Route path="mechanic" element={<MechanicRepairProcess />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="tires" element={<TiresAndWheelPage />} />

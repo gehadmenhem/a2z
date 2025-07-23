@@ -6,32 +6,32 @@ import { useNavigate } from 'react-router-dom';
 import './login.css';
 import apiCalls from '../../api/apiCalls';
 import { notification } from 'antd';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false); // 👈 Toggle state
   const dispatch = useDispatch();
   const navigate = useNavigate(); 
-    const handleLogin = async () => {
+
+  const handleLogin = async () => {
     try {
-        // await axios.post('/auth/login', { email, password });
-        const message = await apiCalls.userLogin({ email, password })
-        console.log(message?.data?.message)
-        dispatch(checkAuth()); // update Redux state
-          notification.info({
-          message: "Info",
-          description: message?.data?.message,
-          duration: 5,
-          });
-      navigate("/signup")
+      const message = await apiCalls.userLogin({ email, password });
+      dispatch(checkAuth());
+      notification.info({
+        message: "Info",
+        description: message?.data?.message,
+        duration: 5,
+      });
+      navigate("/signup");
     } catch (error) {
-      
-          notification.error({
-          message: "Error",
-          description: error?.message,
-          duration: 5,
-        });
-    
+      notification.error({
+        message: "Error",
+        description: error?.message,
+        duration: 5,
+      });
     }
   };
 
@@ -43,12 +43,22 @@ function Login() {
         value={email}
         onChange={e => setEmail(e.target.value)}
       />
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-      />
+      
+      <div className="password-wrapper">
+        <input
+          type={showPassword ? "text" : "password"}
+          placeholder="Password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+        />
+        <span
+          className="toggle-password"
+          onClick={() => setShowPassword(prev => !prev)}
+        >
+          <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+        </span>
+      </div>
+
       <button onClick={handleLogin}>Login</button>
     </div>
   );

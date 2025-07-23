@@ -16,7 +16,8 @@
  background-color: black;
  font-weight: 200;
  color: #fff;
- font-family:Verdana, Geneva, Tahoma, sans-serif
+ font-family:Verdana, Geneva, Tahoma, sans-serif;
+ text-align: center;
 }
 
 .about-text {

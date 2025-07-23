@@ -12,12 +12,14 @@
 }
 
 .login-container input {
-  width: 90%;
+  width: 100%; /* changed from 90% to 100% */
   padding: 10px;
   margin: 8px 0;
   border: 1px solid #ccc;
   border-radius: 4px;
+  box-sizing: border-box; /* make padding work properly */
 }
+
 
 .login-container button {
   padding: 10px 20px;
@@ -30,4 +32,22 @@
 
 .login-container button:hover {
   background-color: #1976d2;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 20px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #888;
 }

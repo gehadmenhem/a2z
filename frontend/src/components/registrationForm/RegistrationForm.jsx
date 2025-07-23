@@ -433,6 +433,17 @@ console.log(featuresValues)
           <h2 className="fs-title">Additional Info</h2>
    <h3 className="fs-subtitle">Car Features</h3>
           <Form layout="vertical" form={carimagesadditionalinfo} onFinish={handleSubmit}>
+               <Form.Item name="carfax"  rules={[
+                {
+                  required: true,
+                  message: "Please enter your Car car fax",
+                },
+              ]}>
+        <Input
+          placeholder="car fax url"
+          value={formData?.carfax || ""}
+        />
+    </Form.Item>
   <Form.Item name="features" label="Car Features">
   <Checkbox.Group>
     <div className="feature-grid">
@@ -444,17 +455,7 @@ console.log(featuresValues)
     </div>
       </Checkbox.Group>
     </Form.Item>
-    <Form.Item name="carfax"  rules={[
-                {
-                  required: true,
-                  message: "Please enter your Car car fax",
-                },
-              ]}>
-        <Input
-          placeholder="car fax url"
-          value={formData?.carfax || ""}
-        />
-    </Form.Item>
+ 
 
             <Form.Item label="Upload Images">
               <ImageUploader fileList={imageFiles} setFileList={setImageFiles} />

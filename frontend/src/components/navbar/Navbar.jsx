@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import "./navbar.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { HashLink } from 'react-router-hash-link';
 import {
   faPhone,
   faEnvelope,
@@ -79,6 +80,16 @@ function Navbar() {
                 Inventory
               </NavLink>
             </li>
+               <li className="nav-item">
+  <HashLink
+    to="/#services"
+    className="nav-links"
+    scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+    onClick={closeMobileMenu}
+  >
+    Services
+  </HashLink>
+</li>
             <li className="nav-item">
               <NavLink
                 to="/aboutus"
@@ -97,6 +108,7 @@ function Navbar() {
                 Contact Us
               </NavLink>
             </li>
+ 
               {/* <li className="nav-item">
               <NavLink
                 to="/login"
