@@ -1,7 +1,8 @@
 import React from "react";
 import "./footer.css";
 import { Link } from "react-router-dom";
-
+import { faFacebookF, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 function Footer() {
   return (
     <div className="footer-container">
@@ -20,14 +21,36 @@ function Footer() {
 </div>
       </div>
     </div>
-      <section className="social-media">
-        <div className="cover-image-wrapper">
-          <img src="/images/mapfooter.png" alt="Map" className="cover-image" />
-        </div>
-        <small className="website-rights">
-          © 2025 a2z auto repair. All Rights Reserved.
-        </small>
-      </section>
+<section className="social-media">
+  <div className="cover-image-wrapper">
+    <img src="/images/mapfooter.png" alt="Map" className="cover-image" />
+  </div>
+
+  <div className="social-footer-content">
+    <small className="website-rights">
+      © 2025 A2Z Auto Repair. All Rights Reserved.
+    </small>
+
+    <div className="social-icons">
+      <a
+        href="https://www.facebook.com/p/A2Z-AUTO-Repair-100063622234813/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="social-icon-link"
+      >
+        <FontAwesomeIcon icon={faFacebookF} />
+      </a>
+      <a
+        href="https://www.instagram.com/a2z_autorepair/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="social-icon-link"
+      >
+        <FontAwesomeIcon icon={faInstagram} />
+      </a>
+    </div>
+  </div>
+</section>
     </div>
   );
 }

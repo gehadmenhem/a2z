@@ -7,7 +7,7 @@ import {
   faEnvelope,
   faMapMarkerAlt
 } from "@fortawesome/free-solid-svg-icons";
-import { faFacebookF } from "@fortawesome/free-brands-svg-icons";
+import { faFacebookF,faGoogle } from "@fortawesome/free-brands-svg-icons";
 function Navbar() {
   const [click, setClick] = useState(false);
   const menuClick = () => setClick(!click);
@@ -17,13 +17,14 @@ function Navbar() {
     <>
      <div className="top-header">
  <div className="top-header-left" style={{ textAlign: "right" }}>
-  <a
-    href="https://www.facebook.com/p/A2Z-AUTO-Repair-100063622234813/" 
+          <a
+            href="https://www.google.com/search?q=a2z+auto+repairs&sca_esv=833ffeabca5aa1d7&sxsrf=AE3TifOdq1yf8tT7-hh7YNlFzEQantIRiA%3A1753238486040&ei=1kuAaLaiApGs0PEPt9HeiAI&gs_ssp=eJzj4tVP1zc0zCrLzTJJMskzYLRSNagwNTY3NE-ytLA0MkwyTE01tDKoSEozNDVJSk42SDWwNE42SPESSDSqUkgsLclXKEotSMwsKgYA3mUVVA&oq=a2z+auto+repairs&gs_lp=Egxnd3Mtd2l6LXNlcnAiEGEyeiBhdXRvIHJlcGFpcnMqAggAMg4QLhiABBiwAxjHARivATIIEAAYgAQYsAMyBxAAGLADGB4yBxAAGLADGB4yCRAAGLADGAgYHjIJEAAYsAMYCBgeMgkQABiwAxgIGB4yCRAAGLADGAgYHjIOEAAYgAQYsAMYhgMYigUyDhAAGIAEGLADGIYDGIoFSJcQUABYAHABeACQAQCYAVqgAVqqAQExuAEByAEAmAIBoAIFmAMAiAYBkAYKkgcBMaAHgQmyBwC4BwDCBwMyLTHIBwQ&sclient=gws-wiz-serp"
+    // href="https://www.facebook.com/p/A2Z-AUTO-Repair-100063622234813/" 
     target="_blank" 
     rel="noopener noreferrer"
     style={{ color: "inherit", textDecoration: "none" }}
   >
-    <FontAwesomeIcon icon={faFacebookF} style={{ marginRight: '8px', cursor: "pointer" }} />
+    <FontAwesomeIcon icon={faGoogle} style={{ marginRight: '8px', cursor: "pointer" }} />
   </a>
 </div>
 
