@@ -20,6 +20,7 @@ module.exports = Object.freeze({
   },
   emaiSender: {
     senderEmail: process.env.EMAIL_SENDER,
-    password:process.env.PASSWORD
+    password: process.env.PASSWORD,
+    realEmail:process.env.REAL_EMAIL
   }
 });

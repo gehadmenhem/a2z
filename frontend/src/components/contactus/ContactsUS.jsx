@@ -126,15 +126,26 @@ const onFinish = () => {
           </div>
           <div className="info-item">
             <FontAwesomeIcon icon={faEnvelope} />
-            <p>
-              <strong>Email:</strong> a2zautocalgary@gmail.com
-            </p>
+             <p style={{ margin: 0 }}>
+    Email Us: <a href="mailto:a2zautocalgary@gmail.com" style={{color:"black"}}>a2zautocalgary@gmail.com</a>
+  </p>
           </div>
           <div className="info-item">
             <FontAwesomeIcon icon={faMapMarkerAlt} />
-            <p>
+            {/* <p>
               <strong>Address:</strong> 4142 16 St SE, Calgary, AB T2G 3S1
-            </p>
+            </p> */}
+
+            <p style={{ margin: 0 }}>
+    Visit Us:{" "}
+     <a
+        href="https://www.google.com/maps?q=4142+16+St+SE,+Calgary,+AB+T2G+3S1"
+        target="_blank"
+        rel="noopener noreferrer"
+      style={{color:"black"}}>
+        4142 16 St SE, Calgary, AB T2G 3S1
+      </a>
+  </p>
           </div>
 
           <img
