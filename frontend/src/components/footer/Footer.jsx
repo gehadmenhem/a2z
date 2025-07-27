@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"; 
 import "./footer.css";
 import { Link } from "react-router-dom";
 import { faFacebookF, faInstagram } from "@fortawesome/free-brands-svg-icons";
@@ -25,15 +25,21 @@ function Footer() {
       <section className="social-media">
         <div className="cover-image-wrapper">
           <img src="/images/mapfooter.png" alt="Map" className="cover-image" />
-          <a
-            href="https://www.google.com/maps?q=4142+16+St+SE,+Calgary,+AB+T2G+3S1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="get-direction-link"
-          >
-           <FontAwesomeIcon icon={faLocationArrow} style={{ marginRight: "8px" }} />
-            Get Direction
-          </a>
+
+          <div className="map-info-box">
+            <h4 className="map-address-title">A2Z AUTO CALGARY</h4>
+            <p className="map-address-sub">  4142 16 St SE, Calgary, AB T2G 3S1</p>
+            <a
+             href="https://www.google.com/maps?q=4142+16+St+SE,+Calgary,+AB+T2G+3S1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="get-direction-link"
+              aria-label="  4142 16 St SE, Calgary, AB T2G 3S1"
+            >
+              <FontAwesomeIcon icon={faLocationArrow} style={{ marginRight: "8px" }} />
+              Get Directions
+            </a>
+          </div>
         </div>
 
         <div className="social-footer-content">
@@ -47,6 +53,7 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="social-icon-link"
+              aria-label="Facebook page"
             >
               <FontAwesomeIcon icon={faFacebookF} />
             </a>
@@ -55,6 +62,7 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="social-icon-link"
+              aria-label="Instagram page"
             >
               <FontAwesomeIcon icon={faInstagram} />
             </a>

@@ -1,0 +1,51 @@
+.review-carousel {
+  max-width: 600px;
+  margin: 2rem auto;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.review-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  background-color: #f9f9f9;
+}
+
+.review-rating {
+  color: #f5a623;
+  font-size: 1.1rem;
+  margin: 0.2rem 0;
+}
+
+.review-comment {
+  font-style: italic;
+  margin: 0.5rem 0;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.review-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-controls button {
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: white;
+  transition: background-color 0.2s ease;
+}
+
+.review-controls button:hover {
+  background-color: #eee;
+}
