@@ -106,21 +106,55 @@
 }
 
 /* Responsive for small devices */
+/* Responsive for small devices */
 @media (max-width: 480px) {
   .review-carousel {
-    padding: 1rem;
-  }
-
-  .review-controls {
-    gap: 0.7rem;
-  }
-
-  .btn {
-    padding: 0.25rem 0.6rem;
-    font-size: 0.7rem;
+    padding: 0.6rem;
+    gap: 0.6rem;
   }
 
   .review-title {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .review-card {
+    padding: 0.6rem;
+    gap: 0.3rem;
+  }
+
+  .review-name {
+    font-size: 0.9rem;
+  }
+
+  .star-rating {
+    padding: 0.2rem 0.4rem;
+  }
+
+  .star {
     font-size: 1rem;
   }
+
+  .review-comment {
+    font-size: 0.75rem;
+    margin: 0.2rem 0;
+  }
+
+  .review-date {
+    font-size: 0.65rem;
+  }
+
+  .review-controls {
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.65rem;
+  }
+
+  .review-counter {
+    font-size: 0.75rem;
+  }
 }
+
