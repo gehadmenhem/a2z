@@ -11,10 +11,11 @@ async function EmailSender(body,receiver) {
 });
 
 const mailOptions = {
-  from: emaiSender.senderEmail,
+  from:  `"A2Z Auto Calgary" <${emaiSender.senderEmail}>`,
   to: receiver,
   subject: 'a2z email sender',
   html: body,
+  replyTo: `${emaiSender.realEmail}`,
    attachments: [
     {
       filename: 'logo.png',

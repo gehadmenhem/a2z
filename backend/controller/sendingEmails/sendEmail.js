@@ -1,16 +1,17 @@
-const {EmailSender} =require ("../../email/emailSender")
+const { EmailSender } = require("../../email/emailSender")
+const{emaiSender}=require("../../config")
 async function sendEmail(name, email, phone = "", message,vin_number,make,year,price) {
     try {
       if (vin_number) {
         const constructCustomerBody = await constructEmailforCustomerInquiry(name,email,phone,make,year,price)
          const construcShoptBody = await constructEmailforShopInquiry(name,email,message,phone,make,year,vin_number,price)
-        const sendEmailToShop = await EmailSender(construcShoptBody, "a2zappemail@gmail.com")
+        const sendEmailToShop = await EmailSender(construcShoptBody, emaiSender.realEmail)
         const sendEmailToCustomer = await EmailSender(constructCustomerBody, email)
      return "email has been sent Successfuly"
       }
       else{  const constructCustomerBody = await constructEmailforCustomer()
          const construcShoptBody = await constructEmailforShop(name,email,message,phone)
-        const sendEmailToShop = await EmailSender(construcShoptBody, "a2zappemail@gmail.com")
+        const sendEmailToShop = await EmailSender(construcShoptBody,  emaiSender.realEmail)
         const sendEmailToCustomer = await EmailSender(constructCustomerBody, email)
      return "email has been sent Successfuly"}
       
