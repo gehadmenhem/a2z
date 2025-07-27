@@ -27,7 +27,7 @@ function Footer() {
           <img src="/images/mapfooter.png" alt="Map" className="cover-image" />
 
           <div className="map-info-box">
-            <h4 className="map-address-title">A2Z AUTO CALGARY</h4>
+            <h4 className="map-address-title">A2Z AUTO REPAIRS</h4>
             <p className="map-address-sub">  4142 16 St SE, Calgary, AB T2G 3S1</p>
             <a
              href="https://www.google.com/maps?q=4142+16+St+SE,+Calgary,+AB+T2G+3S1"
