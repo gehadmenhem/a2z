@@ -126,7 +126,7 @@ async function getReviews(){
      const result = await knexInstance
       .select("*")
       .from("services.reviews")
-      .orderBy("creation_date")
+      .orderBy("creation_date","desc")
       
 
     return result || [];

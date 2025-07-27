@@ -9,7 +9,6 @@ function ReviewCarousel({ reviews }) {
   }
 
   const { name, rating, comment, date } = reviews[currentIndex];
-  const stars = "⭐".repeat(rating) + "☆".repeat(5 - rating);
 
   const prevReview = () => {
     setCurrentIndex((prev) => (prev === 0 ? reviews.length - 1 : prev - 1));
@@ -24,9 +23,20 @@ function ReviewCarousel({ reviews }) {
       <h3 className="review-title">Customer Reviews</h3>
       <div className="review-card">
         <h4 className="review-name">{name}</h4>
-        <p className="review-rating">{stars}</p>
+        <div className="star-rating">
+          {[...Array(5)].map((_, index) => (
+            <span
+              key={index}
+              className={index < rating ? "star filled" : "star"}
+            >
+              ★
+            </span>
+          ))}
+        </div>
         <p className="review-comment">"{comment}"</p>
-       {date && <small className="review-date">{date.split('T')[0]}</small>}
+        {date && (
+          <small className="review-date">{date.split("T")[0]}</small>
+        )}
       </div>
 
       <div className="review-controls">
