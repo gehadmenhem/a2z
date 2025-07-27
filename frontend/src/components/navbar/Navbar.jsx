@@ -31,8 +31,10 @@ function Navbar() {
 
 
     <div className="top-header-right">
-  <FontAwesomeIcon icon={faPhone} style={{ marginRight: '8px' }} />
-  <p>Call Us : (403)400-1224</p>
+  <FontAwesomeIcon icon={faPhone} style={{ marginRight: '8px',color:"white" }} />
+  <p style={{ margin: 0 }}>
+    Call Us: <a href="tel:4034001224" style={{color:"white"}}>(403) 400-1224</a>
+  </p>
 </div>
 </div>
 

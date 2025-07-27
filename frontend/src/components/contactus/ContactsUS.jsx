@@ -119,9 +119,10 @@ const onFinish = () => {
         <aside className="contact-info">
           <div className="info-item">
             <FontAwesomeIcon icon={faPhone} />
-            <p>
-              <strong>Phone:</strong>(403)400-1224
-            </p>
+           <p style={{ margin: 0 ,color:"black"}}>
+    Call Us: <a href="tel:4034001224" style={{color:"black"}}>(403)400-1224</a>
+  </p>
+
           </div>
           <div className="info-item">
             <FontAwesomeIcon icon={faEnvelope} />
