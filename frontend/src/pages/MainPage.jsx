@@ -1,38 +1,38 @@
-import React, { useEffect } from "react";
+import React, { useEffect,useState } from "react";
 import "../App.css";
 import MiddleSection from "../components/MiddleSection/MiddleSection";
 import Card from "../components/card/Card";
 import ReviewCarousel from "../components/reviews/ReviewCarousel";
 import Footer from "../components/footer/Footer";
-const sampleReviews = [
-  {
-    name: "Alice",
-    rating: 5,
-    comment: "Great service! Highly recommend.",
-    date: "2025-06-01",
-  },
-  {
-    name: "Bob",
-    rating: 4,
-    comment: "Good experience overall.",
-    date: "2025-05-15",
-  },
-  {
-    name: "Charlie",
-    rating: 3,
-    comment: "Average, but okay.",
-    date: "2025-05-10",
-  },
-];
+import api from "../api/apiCalls";
+import { notification } from "antd";
 export default function Home() {
+  const [reviews, setReviews] = useState([]);
+  // const [loading, setLoading] = useState(true); // optional for loading state
+  // const [error, setError] = useState(null); 
      useEffect(() => {
-    window.scrollTo(0, 0);
+       window.scrollTo(0, 0);
+       async function fetchReviews() {
+      try {
+            const response = await api.getAllReviews();
+            setReviews(response);
+        
+          } catch (error) {
+            notification.error({
+              message: "Error",
+              description: error?.message,
+              duration: 5,
+            });
+          }
+    }
+
+    fetchReviews();
   }, []);
   return (
     <>
       <MiddleSection />
       <Card />
-      <ReviewCarousel reviews={sampleReviews}/>
+      <ReviewCarousel reviews={reviews}/>
       <Footer />
     </>
   );

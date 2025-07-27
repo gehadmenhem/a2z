@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import "./reviews.css"
+import "./reviews.css";
+
 function ReviewCarousel({ reviews }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -8,7 +9,6 @@ function ReviewCarousel({ reviews }) {
   }
 
   const { name, rating, comment, date } = reviews[currentIndex];
-
   const stars = "⭐".repeat(rating) + "☆".repeat(5 - rating);
 
   const prevReview = () => {
@@ -21,20 +21,24 @@ function ReviewCarousel({ reviews }) {
 
   return (
     <div className="review-carousel">
-      <h3>Customer Reviews</h3>
+      <h3 className="review-title">Customer Reviews</h3>
       <div className="review-card">
-        <h4>{name}</h4>
+        <h4 className="review-name">{name}</h4>
         <p className="review-rating">{stars}</p>
         <p className="review-comment">"{comment}"</p>
-        {date && <small className="review-date">{date}</small>}
+       {date && <small className="review-date">{date.split('T')[0]}</small>}
       </div>
 
       <div className="review-controls">
-        <button onClick={prevReview}>Previous</button>
-        <span>
+        <button className="btn" onClick={prevReview} aria-label="Previous Review">
+          &lt; Prev
+        </button>
+        <span className="review-counter">
           {currentIndex + 1} / {reviews.length}
         </span>
-        <button onClick={nextReview}>Next</button>
+        <button className="btn" onClick={nextReview} aria-label="Next Review">
+          Next &gt;
+        </button>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ const bodyParser = require("body-parser");
 const app = express();
 const router = express.Router();
 const multer =require("multer")
-const { registerInventory, getUser, getInventory,getInventoryImages } = require("../db/dbOperations");
+const { registerInventory, getUser, getInventory,getInventoryImages,getReviews } = require("../db/dbOperations");
 const { base64ImageToBuffer } = require("../controller/getImages/getImagesConverttoBuffer")
 const {sendEmail} = require("../controller/sendingEmails/sendEmail")
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -176,6 +176,16 @@ router.route("/sendinquiry").post(async (req, res) => {
   } catch (error) {
     console.log(error?.message);
     res.status(500).json({ error: error?.message || error });
+  }
+});
+
+router.route("/reviews").get(async (req, res) => {
+  try {
+    const result = await getReviews();
+    res.status(200).json(result);
+  } catch (error) {
+    console.log(error);
+   res.status(500).json({ error: error?.message || error });
   }
 });
 

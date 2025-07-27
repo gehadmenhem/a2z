@@ -44,6 +44,25 @@ const getAllinventory = async () => {
   }
 };
 
+const getAllReviews = async () => {
+  try {
+    const apiUrl = config.apiUrl;
+
+    const result = await axios.get(`${apiUrl}/reviews`);
+
+    if (result?.status === 200) {
+      return result.data || [];
+    } else {
+      throw new Error("something went wrong while getting the reviews");
+    }
+  } catch (error) {
+    const message =
+      error?.response?.data?.error || error.message || "getting reviews failed";
+    console.error("gettin reviews error:", message);
+    throw new Error(message);
+  }
+};
+
 const getinventoryImages = async (vin_number) => {
   try {
     const apiUrl = config.apiUrl;
@@ -150,4 +169,4 @@ const sendInquiry = async (emailData) => {
 
 
 
-export default { register,getAllinventory,getinventoryImages,sendEmail,userLogin ,checkifValidCookies,sendInquiry};
+export default { register,getAllinventory,getinventoryImages,sendEmail,userLogin ,checkifValidCookies,sendInquiry,getAllReviews};

@@ -119,4 +119,22 @@ async function registerUser(profile) {
   }
 }
 
-module.exports = { registerInventory, getUser,getInventory,getInventoryImages,registerUser };
+async function getReviews(){
+  try {
+   
+   
+     const result = await knexInstance
+      .select("*")
+      .from("services.reviews")
+      .orderBy("creation_date")
+      
+
+    return result || [];
+    
+  } catch (error) {
+    console.log(error)
+    throw new Error(error)
+  }
+}
+
+module.exports = { registerInventory, getUser,getInventory,getInventoryImages,registerUser,getReviews };
