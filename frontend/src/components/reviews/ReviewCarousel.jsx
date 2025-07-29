@@ -37,15 +37,16 @@ function ReviewCarousel({ reviews }) {
         {date && (
           <small className="review-date">{date.split("T")[0]}</small>
         )}
+        <span className="review-counter">
+          {currentIndex + 1} / {reviews.length}
+        </span>
       </div>
 
       <div className="review-controls">
         <button className="btn" onClick={prevReview} aria-label="Previous Review">
           &lt; Prev
         </button>
-        <span className="review-counter">
-          {currentIndex + 1} / {reviews.length}
-        </span>
+        
         <button className="btn" onClick={nextReview} aria-label="Next Review">
           Next &gt;
         </button>
