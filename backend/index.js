@@ -23,7 +23,7 @@ const corsOptions = {
     "http://192.168.1.65:3000",
     "https://a2z-1-j255.onrender.com",
     "https://a2zautorepair.ca",
-     "https://www.a2zautorepair.ca/"
+    "https://www.a2zautorepair.ca"
   ],
   credentials: true, // allow cookies
   optionsSuccessStatus: 200,
@@ -31,6 +31,7 @@ const corsOptions = {
 
 // Middleware
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(bodyParser.json({ limit: "50mb", extended: true }));
 app.use(bodyParser.urlencoded({ limit: "50mb", extended: true }));
 app.use(express.json());
