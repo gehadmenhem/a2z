@@ -23,7 +23,8 @@ const corsOptions = {
     "http://192.168.1.65:3000",
     "https://a2z-1-j255.onrender.com",
     "https://a2zautorepair.ca",
-    "https://www.a2zautorepair.ca"
+    "https://www.a2zautorepair.ca",
+    "https://a2z-1-214m.onrender.com"
   ],
   credentials: true, // allow cookies
   optionsSuccessStatus: 200,
