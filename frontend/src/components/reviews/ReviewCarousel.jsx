@@ -4,9 +4,24 @@ import "./reviews.css";
 function ReviewCarousel({ reviews }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  if (!reviews || reviews.length === 0) {
-    return <p>No reviews yet.</p>;
-  }
+ if (!reviews || reviews.length === 0) {
+  return (
+    <div className="review-carousel">
+      <h3 className="review-title">Customer Reviews</h3>
+      <div className="review-card">
+        <h4 className="review-name">No Reviews</h4>
+        <div className="star-rating">
+          {[...Array(5)].map((_, index) => (
+            <span key={index} className="star">☆</span>
+          ))}
+        </div>
+        <p className="review-comment">"There are no reviews yet. Be the first to leave one!"</p>
+        <span className="review-counter">0 / 0</span>
+      </div>
+    </div>
+  );
+}
+
 
   const { name, rating, comment, date } = reviews[currentIndex];
 
