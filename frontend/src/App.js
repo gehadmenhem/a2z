@@ -17,6 +17,7 @@ import MechanicRepairProcess from "./pages/MechanicPage";
 import RemoteStarter from "./pages/RemoteStarterPage";
 import Detailing from "./pages/DetailingPage";
 import { Spin } from 'antd';
+import "./App.css"
 // const App = () => {
 //   const dispatch = useDispatch();
 
@@ -101,14 +102,24 @@ import { Spin } from 'antd';
 
 export default function App() {
   const dispatch = useDispatch();
-  const { isAuthenticated, loading } = useSelector((state) => state.auth);
-
+  const { isAuthenticated } = useSelector((state) => state.auth);
+  const loading=false
   useEffect(() => {
     dispatch(checkAuth());
   }, [dispatch]);
 
  if (loading) {
-  return <Spin tip="Loading..." size="large" />;
+    return (
+      <div className="wait-container">
+        <div className="wait-box">
+          <h1 className="wait-title">Please wait...</h1>
+          <p className="wait-text">
+            The site will be available in <span className="wait-highlight">30</span> seconds.
+          </p>
+          <Spin tip="Loading..." size="large" />;
+        </div>
+      </div>
+    );
 }
 
 return (

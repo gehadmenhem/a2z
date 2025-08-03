@@ -82,3 +82,39 @@
   color: #fff;
   font-size: 100px;
 }
+
+
+.wait-container {
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.wait-box {
+  border: 2px solid red;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  background-color: #111;
+  box-shadow: 0 0 10px red;
+}
+
+.wait-title {
+  color: red;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.wait-text {
+  font-size: 1.2rem;
+}
+
+.wait-highlight {
+  color: red;
+  font-weight: bold;
+}
+
