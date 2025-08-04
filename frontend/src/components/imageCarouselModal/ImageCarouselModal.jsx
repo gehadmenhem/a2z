@@ -3,7 +3,7 @@ import { Modal, Carousel, notification, Spin, ConfigProvider, Descriptions,Form 
 import api from '../../api/apiCalls';
 import './imageCarouselModal.css';
 import Carfeature from"../features/CarFeatures"
-
+import FinanceCalculator from '../financeCalculator/FinanceCalculator';
 
 export default function ImageCarouselModal({ open, onClose, startIndex = 0, carInfo }) {
   const { TextArea } = Input;
@@ -168,7 +168,7 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
   <Descriptions.Item style={{ padding: 16 }} >
   <h5 className="card__model" style={{ margin: 0 }}>
                     <div className="price-box">
-                      <div className="price-label">Price:</div>
+                      <div className="price-label">Price + GST:</div>
     {carInfo?.new_price ? (
       <>
         <span className="old-price">{carInfo?.price} CAD</span>
@@ -237,7 +237,7 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
 )}
           </>
         )}
-     
+     <FinanceCalculator carPrice={carInfo?.new_price ?? carInfo.price}/>
       <div style={{ padding: '26px', borderTop: '1px solid #f0f0f0' }}>
               <h3>Send Inquiry / Request</h3>
               <Form form={customerForm} layout="vertical" name="customerForm">
