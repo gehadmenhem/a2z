@@ -121,7 +121,7 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
               theme={{
                 components: {
                   Carousel: {
-                    arrowSize: 40,
+                    arrowSize: 50,
                     arrowOffset: 2,
                     dotHeight: 10,
                     dotWidth: 10,
@@ -150,10 +150,7 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
         <img
           src={`data:image/jpeg;base64,${base64}`}
           alt={`Car image ${index + 1}`}
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = "/placeholder.jpg"; // fallback image
-          }}
+        
         />
       </div>
     ))}
@@ -240,8 +237,8 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
 )}
           </>
         )}
-      </div>
-      <div style={{ padding: '24px', borderTop: '1px solid #f0f0f0' }}>
+     
+      <div style={{ padding: '26px', borderTop: '1px solid #f0f0f0' }}>
               <h3>Send Inquiry / Request</h3>
               <Form form={customerForm} layout="vertical" name="customerForm">
                 <Form.Item
@@ -284,7 +281,8 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
                   </Button>
                 </Form.Item>
               </Form>
-            </div>
+        </div>
+         </div>
     </Modal>
   );
 }

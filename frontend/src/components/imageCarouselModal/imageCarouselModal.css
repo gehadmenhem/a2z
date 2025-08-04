@@ -193,6 +193,7 @@
 .ant-modal-body {
   padding: 0 !important;
   background-color: rgba(145, 141, 141, 0.247) !important;
+  
 }
 
 /* Close button */
@@ -246,7 +247,7 @@
 }
 
 .carousel-slide {
-  height:600px;
+  height:500px;
   width: 100%;
   display: flex;
   align-items: center;
