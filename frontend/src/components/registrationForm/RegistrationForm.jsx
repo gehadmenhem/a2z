@@ -22,6 +22,37 @@ const carFeatures = [
   { name: 'carplay_android', label: 'Wireless Apple CarPlay & Android Auto' },
   { name: 'screen_personalization', label: 'Control Screen Personalization' },
   { name: 'multi_vehicle_control', label: 'Multiple Vehicle Control' },
+
+  // ✅ Added from your list
+  { name: 'heated_seats', label: 'Heated Seats' },
+  { name: 'ventilated_seats', label: 'Ventilated Seats' },
+  { name: 'cruise_control', label: 'Cruise Control' },
+  { name: 'steering_wheel_controls', label: 'Steering Wheel Controls' },
+  { name: 'keyless_entry', label: 'Keyless Entry' },
+  { name: 'dual_climate_control', label: 'Dual Climate Control' },
+  { name: 'power_windows', label: 'Power Windows' },
+  { name: 'power_mirrors', label: 'Power Mirrors' },
+  { name: 'power_locks', label: 'Power Locks' },
+  { name: 'parking_sensors', label: 'Parking Sensors' },
+  { name: 'panoramic_sunroof', label: 'Panoramic Sunroof' },
+  { name: 'power_tailgate', label: 'Power Tailgate' },
+  { name: 'hybrid', label: 'Hybrid' },
+  { name: 'lane_keep_assist', label: 'Lane Keep Assist' },
+  { name: 'adaptive_cruise', label: 'Adaptive Cruise Control' },
+  { name: 'backup_camera', label: 'Backup Camera' },
+  { name: 'seven_seater', label: '7 Seaters' },
+  { name: 'front_collision_detection', label: 'Front Collision Detection' },
+  { name: 'side_mirror_camera', label: 'Side Mirror Camera' },
+  { name: 'navigation', label: 'Navigation System' },
+  { name: 'blind_spot_monitor', label: 'Blind Spot Monitor' },
+  { name: 'auto_stop_start', label: 'Auto Stop/Start' },
+  { name: 'automatic_emergency_braking', label: 'Automatic Emergency Braking' },
+  { name: 'collision_avoidance', label: 'Collision Avoidance System' },
+  { name: 'traction_control', label: 'Traction Control' },
+  { name: 'forward_collision_warning', label: 'Forward Collision Warning' },
+  { name: 'surround_view_camera', label: 'Surround-View Camera' },
+  { name: 'automatic_high_beams', label: 'Automatic High Beams' },
+  { name: 'wireless_charging_pad', label: 'Wireless Charging Pad' }
 ];
 function RegistrationForm() {
   const navigate=useNavigate()
@@ -382,7 +413,7 @@ console.log(featuresValues)
 
     <Form layout="vertical" form={carinfo} >
         <Form.Item name="stock_number">
-              <Input placeholder="stocknumber ex:hgh4g4h3" />
+              <Input placeholder="stocknumber ex:1234567" />
             </Form.Item>
       <Form.Item name="condition">
         <Input

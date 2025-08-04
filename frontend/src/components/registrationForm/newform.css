@@ -21,6 +21,9 @@ html {
 
 body {
   font-family: montserrat, arial, verdana;
+height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 /* Form styles */
@@ -155,10 +158,10 @@ body {
   width: 100%;
 }
 .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Two equal columns */
-  gap: 12px 24px;
-  margin-top: 20px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr); /* Two equal columns */
+  /* gap: 12px 24px; */
+  /* margin-top: 10px; */
   text-align: left; /* Make sure text inside stays left-aligned */
 }
 
@@ -169,6 +172,24 @@ body {
 }
 @media (max-width: 768px) {
   .feature-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+   .multi-step-form {
+    width: 100%;           /* full width */
+    height: 100vh;         /* full viewport height */
+    margin: 0 auto;        /* center horizontally */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertically center content */
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
+  .multi-step-form fieldset {
+    flex-grow: 1;          /* make fieldset grow to fill vertical space */
+    margin: 0 1rem;        /* smaller horizontal margin */
+    padding: 1rem 1.5rem;
+    box-sizing: border-box;
+    overflow-y: auto;      /* scroll inside if content overflows */
   }
 }
