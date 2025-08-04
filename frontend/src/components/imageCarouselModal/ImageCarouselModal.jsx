@@ -138,22 +138,26 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
   </h1>
 </div>
 
-                <Carousel
-                  initialSlide={startIndex}
-                  afterChange={index => setCurrentSlide(index)}
-                  arrows
-                >
-                  {carImages.map((base64, index) => (
-                    <div key={index} style={{ textAlign: 'center' }}>
-                      <img
-                        src={`data:image/jpeg;base64,${base64}`}
-                        alt={`Car image ${index + 1}`}
-                        className="carousel-image"
-                        style={{ width: '100%' }}
-                      />
-                    </div>
-                  ))}
-                </Carousel>
+              <Carousel
+  initialSlide={startIndex}
+  afterChange={(index) => setCurrentSlide(index)}
+  arrows
+>
+  {carImages
+    .filter((base64) => base64 && base64.trim() !== "")
+    .map((base64, index) => (
+      <div key={index} className="carousel-slide">
+        <img
+          src={`data:image/jpeg;base64,${base64}`}
+          alt={`Car image ${index + 1}`}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "/placeholder.jpg"; // fallback image
+          }}
+        />
+      </div>
+    ))}
+</Carousel>
 
                 {/* Image counter overlay */}
                <div className="image-counter"> {currentSlide + 1} / {carImages.length}</div>
