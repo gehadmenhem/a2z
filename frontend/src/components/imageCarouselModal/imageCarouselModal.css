@@ -166,8 +166,8 @@
   align-items: center !important;
   gap: 0.5rem !important;
   padding: 0.5rem 1rem !important;
-  background-color: #e5e7eb !important;
-  border: 1px solid #df0606 !important;
+  background-color: #c0c2c6 !important;
+  border: 1px solid #f8f2f2 !important;
   border-radius: 8px !important;
   font-size: 1rem !important;
   font-weight: 600 !important;
@@ -185,7 +185,7 @@
 }
 
 .new-price {
-  color: #022c04 !important; /* green or sale color */
+  color: #035c08 !important; /* green or sale color */
   font-weight: bold !important;
 }
 

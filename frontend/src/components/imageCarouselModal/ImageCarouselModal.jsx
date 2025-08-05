@@ -168,14 +168,14 @@ export default function ImageCarouselModal({ open, onClose, startIndex = 0, carI
   <Descriptions.Item style={{ padding: 16 }} >
   <h5 className="card__model" style={{ margin: 0 }}>
                     <div className="price-box">
-                      <div className="price-label">Price + GST:</div>
+                      <div className="price-label">Price :</div>
     {carInfo?.new_price ? (
       <>
-        <span className="old-price">{carInfo?.price} CAD</span>
-        <span className="new-price">{carInfo?.new_price} CAD</span>
+        <span className="old-price">{carInfo?.price} CAD </span>
+        <span className="new-price">{carInfo?.new_price} CAD + GST</span>
       </>
     ) : (
-      <span className="new-price">{carInfo?.price} CAD</span>
+      <span className="new-price">{carInfo?.price} CAD + GST</span>
     )}
   </div>
 </h5>
