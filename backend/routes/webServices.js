@@ -59,7 +59,7 @@ router.route("/").get((req, res) => {
 // });
 
 
-router.route("/register").post(upload.array("files", 10), async (req, res) => {
+router.route("/register").post(upload.array("files", 30), async (req, res) => {
   try {
   
     const {
