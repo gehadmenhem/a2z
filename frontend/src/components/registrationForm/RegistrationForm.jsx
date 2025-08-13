@@ -52,7 +52,8 @@ const carFeatures = [
   { name: 'forward_collision_warning', label: 'Forward Collision Warning' },
   { name: 'surround_view_camera', label: 'Surround-View Camera' },
   { name: 'automatic_high_beams', label: 'Automatic High Beams' },
-  { name: 'wireless_charging_pad', label: 'Wireless Charging Pad' }
+  { name: 'wireless_charging_pad', label: 'Wireless Charging Pad' },
+  { name: 'push_to_start', label: 'Push To Start' }
 ];
 function RegistrationForm() {
   const navigate=useNavigate()
