@@ -14,6 +14,13 @@ module.exports = Object.freeze({
       port: process.env.DB_PORT,
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
+      keepAlive: true, // optional for pg
+      ssl: { rejectUnauthorized: false },
     },
   },
+  emaiSender: {
+    senderEmail: process.env.EMAIL_SENDER,
+    password: process.env.PASSWORD,
+    realEmail:process.env.REAL_EMAIL
+  }
 });
